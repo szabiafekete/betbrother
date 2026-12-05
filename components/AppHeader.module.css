@@ -1,0 +1,111 @@
+.band {
+  background: var(--band);
+  color: var(--band-ink);
+  border-block-end: 3px solid var(--rule-strong);
+}
+
+.inner {
+  max-inline-size: var(--page-max);
+  margin-inline: auto;
+  padding: var(--s-3) var(--s-5);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--s-5);
+}
+
+.wordmark {
+  font-weight: 850;
+  font-variation-settings: var(--wdth-condensed);
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.nav ul {
+  display: flex;
+  gap: var(--s-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a {
+  display: block;
+  padding: var(--s-2) var(--s-3);
+  font-weight: 560;
+  font-variation-settings: var(--wdth-semi);
+  color: var(--band-ink-soft);
+  text-decoration: none;
+  border-block-end: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.nav a:hover {
+  color: var(--band-ink);
+}
+
+.nav a[aria-current="page"] {
+  color: var(--band-ink);
+  border-block-end-color: var(--band-ink);
+}
+
+.quota {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: var(--s-2);
+  align-items: baseline;
+  justify-items: end;
+  font-size: 0.8125rem;
+  color: var(--band-ink-soft);
+}
+
+.quotaValue {
+  font-weight: 760;
+  font-variation-settings: var(--wdth-condensed);
+  font-size: 1rem;
+  color: var(--band-ink);
+}
+
+.quotaTrack {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  block-size: 3px;
+  background: color-mix(in oklch, var(--band-ink) 18%, transparent);
+  margin-block: 3px 2px;
+}
+
+.quotaTrack span {
+  display: block;
+  block-size: 100%;
+  background: var(--band-ink);
+}
+
+.updated {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 52rem) {
+  .inner {
+    grid-template-columns: 1fr auto;
+    padding: var(--s-3) var(--s-4) 0;
+    gap: var(--s-2) var(--s-4);
+  }
+
+  .nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: calc(var(--s-4) * -1);
+    padding-inline: var(--s-2);
+    mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
+  }
+
+  .quotaLabel {
+    display: none;
+  }
+}

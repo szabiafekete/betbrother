@@ -43,3 +43,6 @@ next-env.d.ts
 
 # superpowers plan workspaces
 /.superpowers/
+
+# impeccable review captures
+/.impeccable/review/

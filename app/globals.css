@@ -1,49 +1,130 @@
+/* BetBrother: race-day programme. Programme stock and navy ink; silk colours do state jobs;
+   red biro is reserved for the bettor's own marks. */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+
+  --stock: oklch(94.6% 0.022 152);
+  --stock-raised: oklch(97.6% 0.012 152);
+  --stock-sunk: oklch(90.5% 0.028 152);
+  --ink: oklch(24% 0.06 262);
+  --ink-soft: oklch(40% 0.045 258);
+  --ink-faint: oklch(55% 0.03 255);
+  --rule: oklch(80% 0.03 160);
+  --rule-strong: oklch(62% 0.04 220);
+
+  --band: oklch(24% 0.06 262);
+  --band-ink: oklch(94.6% 0.022 152);
+  --band-ink-soft: oklch(78% 0.03 200);
+
+  --silk-green: oklch(47% 0.12 154);
+  --silk-green-ink: oklch(97% 0.02 152);
+  --silk-amber: oklch(80% 0.15 78);
+  --silk-amber-ink: oklch(26% 0.05 60);
+  --biro: oklch(52% 0.2 27);
+
+  --focus: oklch(55% 0.19 255);
+
+  --font-text: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --wdth-condensed: "wdth" 66;
+  --wdth-semi: "wdth" 84;
+
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+
+  --radius: 3px;
+  --page-max: 76rem;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --stock: oklch(20.5% 0.04 260);
+    --stock-raised: oklch(24.5% 0.045 260);
+    --stock-sunk: oklch(17.5% 0.035 260);
+    --ink: oklch(93.5% 0.022 152);
+    --ink-soft: oklch(79% 0.03 170);
+    --ink-faint: oklch(66% 0.03 200);
+    --rule: oklch(33% 0.04 258);
+    --rule-strong: oklch(48% 0.05 240);
+
+    --band: oklch(15.5% 0.035 262);
+    --band-ink: oklch(93.5% 0.022 152);
+    --band-ink-soft: oklch(72% 0.03 200);
+
+    --silk-green: oklch(74% 0.15 154);
+    --silk-green-ink: oklch(18% 0.04 160);
+    --silk-amber: oklch(80% 0.15 78);
+    --silk-amber-ink: oklch(22% 0.05 60);
+    --biro: oklch(70% 0.18 27);
+
+    --focus: oklch(75% 0.14 240);
   }
 }
 
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--rule-strong) var(--stock-sunk);
+}
+
+body {
   margin: 0;
+  background: var(--stock);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--stock);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--radius);
 }
 
 a {
   color: inherit;
-  text-decoration: none;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }

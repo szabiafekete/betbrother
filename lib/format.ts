@@ -36,3 +36,24 @@ export function formatPct(x: number): string {
 export function formatTime(iso: string): string {
   return timeFormat.format(new Date(iso));
 }
+
+const monthDay = new Intl.DateTimeFormat("hu-HU", { timeZone: "UTC", month: "long", day: "numeric" });
+const weekday = new Intl.DateTimeFormat("hu-HU", { timeZone: "UTC", weekday: "long" });
+
+/** A US game day (YYYY-MM-DD) as the Budapest night it is played in: "december 5–6., péntek éjjel". */
+export function formatNight(ymd: string): string {
+  const [y, m, d] = ymd.split("-").map(Number);
+  const day = new Date(Date.UTC(y, m - 1, d));
+  const next = new Date(Date.UTC(y, m - 1, d + 1));
+  const sameMonth = day.getUTCMonth() === next.getUTCMonth();
+  const range = sameMonth
+    ? `${monthDay.format(day).replace(/\.$/, "")}–${next.getUTCDate()}.`
+    : `${monthDay.format(day)} – ${monthDay.format(next)}`;
+  return `${range}, ${weekday.format(day)} éjjel`;
+}
+
+/** Signed number with decimal comma and a real minus: 4.23 → "+4,2". */
+export function formatSigned(x: number, decimals = 1): string {
+  const text = Math.abs(x).toFixed(decimals).replace(".", ",");
+  return `${x < 0 ? "−" : "+"}${text}`;
+}

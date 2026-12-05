@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatHuf, formatOdds, formatPct, formatTime, parseOdds } from "./format";
+import { formatHuf, formatNight, formatOdds, formatPct, formatSigned, formatTime, parseOdds } from "./format";
 
 describe("formatOdds", () => {
   it("uses two decimals and a decimal comma", () => expect(formatOdds(1.85)).toBe("1,85"));
@@ -27,4 +27,15 @@ describe("formatHuf", () => {
 
 describe("formatTime", () => {
   it("shows Budapest local time", () => expect(formatTime("2026-12-06T01:30:00Z")).toBe("02:30"));
+});
+
+describe("formatNight", () => {
+  it("names the US game day and the Budapest morning after", () => expect(formatNight("2026-12-05")).toBe("december 5–6., szombat éjjel"));
+  it("handles a month change", () => expect(formatNight("2026-11-30")).toBe("november 30. – december 1., hétfő éjjel"));
+});
+
+describe("formatSigned", () => {
+  it("adds a plus sign and decimal comma", () => expect(formatSigned(4.23)).toBe("+4,2"));
+  it("uses a real minus sign", () => expect(formatSigned(-3)).toBe("−3,0"));
+  it("can drop decimals", () => expect(formatSigned(12, 0)).toBe("+12"));
 });
