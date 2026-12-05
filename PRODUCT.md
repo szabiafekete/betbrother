@@ -44,6 +44,7 @@ Built around one bookmaker the owner actually uses (Tippmix, decimal odds, HUF) 
 ## Brand Commitments
 
 - Name: BetBrother (final). No logo or brand colour exists; none is required.
+- Visual system (owner's decision, 5 December 2026): shadcn/ui with its plain default theme (radix base, nova preset, neutral colours, Geist font, Lucide icons), light, dark and system modes, and the dashboard-01 sidebar layout. Pages are built from shadcn components and blocks. Colour is used only for small state badges (value, back-to-back, logged, won/lost). This replaces the earlier "race-day programme" direction.
 
 ## Evidence on Hand
 

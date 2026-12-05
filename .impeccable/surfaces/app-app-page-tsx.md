@@ -5,27 +5,22 @@ primary_target: "app/(app)/page.tsx"
 related_targets: ["app/(app)/layout.tsx"]
 ---
 
-# Surface brief: Mai meccsek (slate) and app shell
+# Surface brief: app shell and all pages
 
-Scope: the app shell (top navigation, quota counter) and the "Mai meccsek" slate page. Mode: Operate.
-Audience and job: the owner, on phone and laptop equally, compares tonight's NBA games, reads model chance / value / stake, types in Tippmix handicap or total lines, and logs bets.
+Scope: the shadcn sidebar shell and every page (Mai meccsek, Fogadásaim, Statisztika, Stratégiák, Beállítások, Belépés). Mode: Operate.
+Audience and job: the owner, on phone and laptop equally, compares tonight's NBA games, reads model chance, value and stake, types in Tippmix handicap or total lines, logs and settles bets, and checks which strategy works.
 Constraints: Hungarian copy, decimal-comma odds, HUF, Budapest time; model view opens first; data freshness and request count always visible.
-Unresolved: chart treatment for Statisztika (later task).
 
 ## Direction contract
 
-THESIS: The slate is a race-day programme: each game is an entry with its time as the race number, both teams carrying form figures, and the price column set big. It refuses the sportsbook default of dark navy, green odds buttons and promo chrome.
+THESIS: A standard shadcn/ui dashboard, played straight, so the owner knows where everything is before noticing the look. It refuses custom chrome and decorative colour: numbers and state carry the screen.
 
-OWN-WORLD: Pale green-grey programme stock (light) or deep ink-navy night edition (dark, follows system); navy ink; condensed heavy numerals (Archivo, width axis) for times, odds and form, normal-width Archivo for text. Silk colours do state jobs: value green, back-to-back amber, low data hatched grey. Red biro is reserved for the bettor's own marks (picks, logged bets) and is used nowhere else.
+OWN-WORLD: shadcn default theme (radix-nova, neutral oklch greys, Geist and Geist Mono, Lucide icons, rounded cards and borders), light, dark and system modes. Colour only in small badges: value (emerald-700, white text), back-to-back (amber-400, dark text), logged (secondary), won (primary), lost (destructive outline).
 
-STORY: The owner sees which games the model rates above Tippmix, how sure the model is, what to stake, and how fresh the data is, then logs a bet from the row.
+STORY: The owner sees how many games, value tips and open bets there are, which games the model rates above Tippmix, how much to stake, and how fresh the odds are, then puts picks on the slip and logs the bet.
 
-FIRST VIEWPORT: Top bar: BetBrother wordmark left, five nav links, quota "Mai API-kérések: N / 1000" and last update right. Below: view tabs (Modell | Tippmix), "csak value" filter, Frissítés button. Then the slate table: time block | teams with form figures | model % | model fair | Tippmix odds (large) | EV | stake | action. On phone each game is a two-line entry, odds and EV right-aligned.
+FIRST VIEWPORT: Left sidebar (BetBrother, five pages, API usage and theme switch at the bottom; a drawer on phones). Header with the sidebar toggle and page title. On Mai meccsek: four summary cards, then a row with the Modell/Tippmix toggle, "Csak value" and Frissítés, then the games table per night (kick-off, team with form and badges, model %, fair, Tippmix odds, value, stake, add button). The slip opens as a sheet from a floating "Szelvény (n)" button.
 
-FORM: Race-day programme, candidate 7 of 7 on my ordered list; seed: b4828fa24ea305f8.
-Raise (from Ikeda datamatics, declined): every number in one tabular face at true data density, no decorative numerals.
-Raise (from botanical folio, declined): all bars and probability marks drawn at one fixed scale so games compare directly.
-Raise (from doujin catalog, declined): marked state is the bettor's own hand mark, a red biro ring on chosen selections.
-Declined without raise: orienteering map (reserved-ink rule already held by red biro), Emigre bitmap, Saville catalog.
+FORM: user-pinned (owner chose "plain shadcn default" and "sidebar dashboard"); no concept roll; seed: none (user-pinned direction).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
