@@ -1,0 +1,30 @@
+import { describe, expect, it } from "vitest";
+import { formatHuf, formatOdds, formatPct, formatTime, parseOdds } from "./format";
+
+describe("formatOdds", () => {
+  it("uses two decimals and a decimal comma", () => expect(formatOdds(1.85)).toBe("1,85"));
+  it("pads to two decimals", () => expect(formatOdds(2)).toBe("2,00"));
+});
+
+describe("parseOdds", () => {
+  it("accepts a decimal comma", () => expect(parseOdds("1,85")).toBe(1.85));
+  it("accepts a decimal point", () => expect(parseOdds("1.85")).toBe(1.85));
+  it("trims whitespace", () => expect(parseOdds(" 2,1 ")).toBe(2.1));
+  it("rejects American-looking integers", () => expect(parseOdds("185")).toBeNull());
+  it("rejects odds of 1,00", () => expect(parseOdds("1,00")).toBeNull());
+  it("rejects text", () => expect(parseOdds("abc")).toBeNull());
+  it("rejects negative numbers", () => expect(parseOdds("-110")).toBeNull());
+});
+
+describe("formatPct", () => {
+  it("uses one decimal and a decimal comma", () => expect(formatPct(0.034)).toBe("3,4%"));
+  it("keeps the sign for negatives", () => expect(formatPct(-0.052)).toBe("−5,2%"));
+});
+
+describe("formatHuf", () => {
+  it("formats whole forints", () => expect(formatHuf(12500).replace(/\s/g, " ")).toBe("12 500 Ft"));
+});
+
+describe("formatTime", () => {
+  it("shows Budapest local time", () => expect(formatTime("2026-12-06T01:30:00Z")).toBe("02:30"));
+});
