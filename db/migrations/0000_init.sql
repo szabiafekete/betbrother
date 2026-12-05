@@ -1,7 +1,7 @@
 CREATE TYPE "public"."bet_status" AS ENUM('pending', 'won', 'lost', 'push', 'void');--> statement-breakpoint
 CREATE TYPE "public"."devig_method" AS ENUM('proportional', 'power');--> statement-breakpoint
 CREATE TYPE "public"."market" AS ENUM('h2h', 'spreads', 'totals');--> statement-breakpoint
-CREATE TYPE "public"."strategy" AS ENUM('value', 'kelly', 'flat', 'rest', 'manual');--> statement-breakpoint
+CREATE TYPE "public"."strategy" AS ENUM('value', 'kelly', 'flat', 'handicap', 'totals', 'rest', 'manual');--> statement-breakpoint
 CREATE TABLE "api_calls" (
 	"id" serial PRIMARY KEY NOT NULL,
 	"called_at" timestamp with time zone DEFAULT now() NOT NULL,
@@ -56,6 +56,14 @@ CREATE TABLE "fetch_locks" (
 	"locked_until" timestamp with time zone NOT NULL
 );
 --> statement-breakpoint
+CREATE TABLE "model_predictions" (
+	"event_id" text PRIMARY KEY NOT NULL,
+	"computed_at" timestamp with time zone NOT NULL,
+	"home_win_prob" double precision NOT NULL,
+	"expected_margin" double precision NOT NULL,
+	"expected_total" double precision NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE "odds_snapshots" (
 	"id" serial PRIMARY KEY NOT NULL,
 	"event_id" text NOT NULL,
@@ -77,12 +85,15 @@ CREATE TABLE "settings" (
 	"max_stake_pct" double precision NOT NULL,
 	"flat_stake_pct" double precision NOT NULL,
 	"spread_sigma" double precision NOT NULL,
+	"totals_sigma" double precision NOT NULL,
 	"home_points" double precision NOT NULL,
-	"b2b_points" double precision NOT NULL
+	"b2b_points" double precision NOT NULL,
+	"rating_shrink" double precision NOT NULL
 );
 --> statement-breakpoint
 ALTER TABLE "bet_legs" ADD CONSTRAINT "bet_legs_bet_id_bets_id_fk" FOREIGN KEY ("bet_id") REFERENCES "public"."bets"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "bet_legs" ADD CONSTRAINT "bet_legs_event_id_events_id_fk" FOREIGN KEY ("event_id") REFERENCES "public"."events"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "model_predictions" ADD CONSTRAINT "model_predictions_event_id_events_id_fk" FOREIGN KEY ("event_id") REFERENCES "public"."events"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "odds_snapshots" ADD CONSTRAINT "odds_snapshots_event_id_events_id_fk" FOREIGN KEY ("event_id") REFERENCES "public"."events"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX "api_calls_endpoint_called_at_idx" ON "api_calls" USING btree ("endpoint","called_at");--> statement-breakpoint
 CREATE INDEX "bet_legs_bet_id_idx" ON "bet_legs" USING btree ("bet_id");--> statement-breakpoint

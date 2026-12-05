@@ -148,6 +148,17 @@ describe("getOdds", () => {
 });
 
 describe("getScores", () => {
+  it("loads 30 days of results on the first call, then 3", async () => {
+    fetcher.mockResolvedValueOnce(json(scoresFixture));
+    await service().getScores();
+    advance(6 * 60 * MIN + 1);
+    fetcher.mockResolvedValueOnce(json(scoresFixture));
+    await service().getScores();
+    expect(String(fetcher.mock.calls[0][0])).toContain("days_from=30");
+    expect(String(fetcher.mock.calls[1][0])).toContain("days_from=3");
+    expect(String(fetcher.mock.calls[1][0])).not.toContain("days_from=30");
+  });
+
   it("stores final scores and caches for 6 hours", async () => {
     fetcher.mockResolvedValueOnce(json(scoresFixture));
     const first = await service().getScores();

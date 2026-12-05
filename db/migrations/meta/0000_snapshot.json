@@ -1,5 +1,5 @@
 {
-  "id": "83b5a8e7-609d-4dd8-a14d-f1621ba7b22a",
+  "id": "0b75eecb-0aab-4bf8-bf8f-21dfd1bbb194",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -409,6 +409,63 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.model_predictions": {
+      "name": "model_predictions",
+      "schema": "",
+      "columns": {
+        "event_id": {
+          "name": "event_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "computed_at": {
+          "name": "computed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "home_win_prob": {
+          "name": "home_win_prob",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expected_margin": {
+          "name": "expected_margin",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expected_total": {
+          "name": "expected_total",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "model_predictions_event_id_events_id_fk": {
+          "name": "model_predictions_event_id_events_id_fk",
+          "tableFrom": "model_predictions",
+          "tableTo": "events",
+          "columnsFrom": [
+            "event_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.odds_snapshots": {
       "name": "odds_snapshots",
       "schema": "",
@@ -579,6 +636,12 @@
           "primaryKey": false,
           "notNull": true
         },
+        "totals_sigma": {
+          "name": "totals_sigma",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
         "home_points": {
           "name": "home_points",
           "type": "double precision",
@@ -587,6 +650,12 @@
         },
         "b2b_points": {
           "name": "b2b_points",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rating_shrink": {
+          "name": "rating_shrink",
           "type": "double precision",
           "primaryKey": false,
           "notNull": true
@@ -637,6 +706,8 @@
         "value",
         "kelly",
         "flat",
+        "handicap",
+        "totals",
         "rest",
         "manual"
       ]

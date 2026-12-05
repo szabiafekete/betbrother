@@ -34,7 +34,9 @@ export type Quota = { used: number; remaining: number | null };
 export const ODDS_PATH = "/v1/sports/basketball_nba/odds";
 export const ODDS_PARAMS = { markets: "h2h,spreads,totals", bookmakers: "tippmix" };
 export const SCORES_PATH = "/v1/sports/basketball_nba/scores";
-export const SCORES_PARAMS = { days_from: "3" };
+/** Regular scores window; the first call ever loads SEED_DAYS to seed the rating model. */
+export const SCORES_DAYS = "3";
+export const SEED_DAYS = "30";
 
 const LOCK_MS = 30_000;
 const KEEP_STARTED_MS = 6 * 60 * 60_000;
@@ -116,7 +118,9 @@ export function createProplineService(deps: { repo: ProplineRepo; fetcher: typeo
     },
 
     async getScores() {
-      const { called, notice } = await refresh<ApiScore[]>("scores", SCORES_TTL_MS, false, SCORES_PATH, SCORES_PARAMS, (body) =>
+      const seeded = (await repo.lastSuccessAt("scores")) !== null;
+      const params = { days_from: seeded ? SCORES_DAYS : SEED_DAYS };
+      const { called, notice } = await refresh<ApiScore[]>("scores", SCORES_TTL_MS, false, SCORES_PATH, params, (body) =>
         repo.saveScores(normalizeScores(body)),
       );
       return { fetchedAt: await repo.lastSuccessAt("scores"), source: called ? ("api" as const) : ("cache" as const), notice };
