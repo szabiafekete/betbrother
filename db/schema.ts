@@ -13,7 +13,7 @@ import {
 
 export const marketEnum = pgEnum("market", ["h2h", "spreads", "totals"]);
 export const betStatusEnum = pgEnum("bet_status", ["pending", "won", "lost", "push", "void"]);
-export const strategyEnum = pgEnum("strategy", ["value", "kelly", "flat", "handicap", "rest", "manual"]);
+export const strategyEnum = pgEnum("strategy", ["value", "kelly", "flat", "rest", "manual"]);
 export const devigMethodEnum = pgEnum("devig_method", ["proportional", "power"]);
 
 export type Market = (typeof marketEnum.enumValues)[number];
@@ -102,8 +102,6 @@ export const settings = pgTable("settings", {
   maxStakePct: doublePrecision("max_stake_pct").notNull(),
   flatStakePct: doublePrecision("flat_stake_pct").notNull(),
   spreadSigma: doublePrecision("spread_sigma").notNull(),
-  totalsSigma: doublePrecision("totals_sigma").notNull(),
   homePoints: doublePrecision("home_points").notNull(),
   b2bPoints: doublePrecision("b2b_points").notNull(),
-  handicapGap: doublePrecision("handicap_gap").notNull(),
 });

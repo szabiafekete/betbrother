@@ -84,7 +84,7 @@ describe("getOdds", () => {
     await service().getOdds({ force: false });
     const [url, init] = fetcher.mock.calls[0];
     expect(String(url)).toBe(
-      "https://api.prop-line.com/v1/sports/basketball_nba/odds?markets=h2h%2Cspreads%2Ctotals&bookmakers=tippmix%2Cpinnacle",
+      "https://api.prop-line.com/v1/sports/basketball_nba/odds?markets=h2h%2Cspreads%2Ctotals&bookmakers=tippmix",
     );
     expect(new Headers(init?.headers).get("x-api-key")).toBe("test-key");
   });

@@ -1,7 +1,7 @@
 CREATE TYPE "public"."bet_status" AS ENUM('pending', 'won', 'lost', 'push', 'void');--> statement-breakpoint
 CREATE TYPE "public"."devig_method" AS ENUM('proportional', 'power');--> statement-breakpoint
 CREATE TYPE "public"."market" AS ENUM('h2h', 'spreads', 'totals');--> statement-breakpoint
-CREATE TYPE "public"."strategy" AS ENUM('value', 'kelly', 'flat', 'handicap', 'rest', 'manual');--> statement-breakpoint
+CREATE TYPE "public"."strategy" AS ENUM('value', 'kelly', 'flat', 'rest', 'manual');--> statement-breakpoint
 CREATE TABLE "api_calls" (
 	"id" serial PRIMARY KEY NOT NULL,
 	"called_at" timestamp with time zone DEFAULT now() NOT NULL,
@@ -51,6 +51,11 @@ CREATE TABLE "events" (
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
+CREATE TABLE "fetch_locks" (
+	"endpoint" text PRIMARY KEY NOT NULL,
+	"locked_until" timestamp with time zone NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE "odds_snapshots" (
 	"id" serial PRIMARY KEY NOT NULL,
 	"event_id" text NOT NULL,
@@ -59,7 +64,8 @@ CREATE TABLE "odds_snapshots" (
 	"market" "market" NOT NULL,
 	"outcome" text NOT NULL,
 	"point" numeric(6, 1),
-	"price_decimal" numeric(8, 3) NOT NULL
+	"price_decimal" numeric(8, 3) NOT NULL,
+	"last_seen_at" timestamp with time zone NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE "settings" (
@@ -71,10 +77,8 @@ CREATE TABLE "settings" (
 	"max_stake_pct" double precision NOT NULL,
 	"flat_stake_pct" double precision NOT NULL,
 	"spread_sigma" double precision NOT NULL,
-	"totals_sigma" double precision NOT NULL,
 	"home_points" double precision NOT NULL,
-	"b2b_points" double precision NOT NULL,
-	"handicap_gap" double precision NOT NULL
+	"b2b_points" double precision NOT NULL
 );
 --> statement-breakpoint
 ALTER TABLE "bet_legs" ADD CONSTRAINT "bet_legs_bet_id_bets_id_fk" FOREIGN KEY ("bet_id") REFERENCES "public"."bets"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint

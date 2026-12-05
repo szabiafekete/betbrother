@@ -1,5 +1,5 @@
 {
-  "id": "cddc72d6-8542-4601-8df0-6ab9cc30508b",
+  "id": "83b5a8e7-609d-4dd8-a14d-f1621ba7b22a",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -384,6 +384,31 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.fetch_locks": {
+      "name": "fetch_locks",
+      "schema": "",
+      "columns": {
+        "endpoint": {
+          "name": "endpoint",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "locked_until": {
+          "name": "locked_until",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.odds_snapshots": {
       "name": "odds_snapshots",
       "schema": "",
@@ -434,6 +459,12 @@
         "price_decimal": {
           "name": "price_decimal",
           "type": "numeric(8, 3)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "last_seen_at": {
+          "name": "last_seen_at",
+          "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": true
         }
@@ -548,12 +579,6 @@
           "primaryKey": false,
           "notNull": true
         },
-        "totals_sigma": {
-          "name": "totals_sigma",
-          "type": "double precision",
-          "primaryKey": false,
-          "notNull": true
-        },
         "home_points": {
           "name": "home_points",
           "type": "double precision",
@@ -562,12 +587,6 @@
         },
         "b2b_points": {
           "name": "b2b_points",
-          "type": "double precision",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "handicap_gap": {
-          "name": "handicap_gap",
           "type": "double precision",
           "primaryKey": false,
           "notNull": true
@@ -618,7 +637,6 @@
         "value",
         "kelly",
         "flat",
-        "handicap",
         "rest",
         "manual"
       ]

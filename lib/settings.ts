@@ -12,10 +12,8 @@ export type Settings = {
   maxStakePct: number;
   flatStakePct: number;
   spreadSigma: number;
-  totalsSigma: number;
   homePoints: number;
   b2bPoints: number;
-  handicapGap: number;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -26,10 +24,8 @@ export const DEFAULT_SETTINGS: Settings = {
   maxStakePct: 0.02,
   flatStakePct: 0.01,
   spreadSigma: 12,
-  totalsSigma: 19,
   homePoints: 2,
   b2bPoints: -2,
-  handicapGap: 0.03,
 };
 
 type NumberRule = { min: number; max: number; minInclusive: boolean; integer?: boolean; message: string };
@@ -41,10 +37,8 @@ const NUMBER_RULES: Record<Exclude<keyof Settings, "devigMethod">, NumberRule> =
   maxStakePct: { min: 0, max: 0.1, minInclusive: false, message: "0-nál nagyobb, legfeljebb 10% lehet." },
   flatStakePct: { min: 0, max: 0.1, minInclusive: false, message: "0-nál nagyobb, legfeljebb 10% lehet." },
   spreadSigma: { min: 0, max: 50, minInclusive: false, message: "0-nál nagyobb, legfeljebb 50 pont lehet." },
-  totalsSigma: { min: 0, max: 50, minInclusive: false, message: "0-nál nagyobb, legfeljebb 50 pont lehet." },
   homePoints: { min: -10, max: 10, minInclusive: true, message: "−10 és 10 pont közötti érték kell." },
   b2bPoints: { min: -10, max: 10, minInclusive: true, message: "−10 és 10 pont közötti érték kell." },
-  handicapGap: { min: 0, max: 0.5, minInclusive: false, message: "0-nál nagyobb, legfeljebb 50% lehet." },
 };
 
 export function validateSettings(
@@ -84,9 +78,7 @@ export async function getSettings(db: AnyDb): Promise<Settings> {
     maxStakePct: row.maxStakePct,
     flatStakePct: row.flatStakePct,
     spreadSigma: row.spreadSigma,
-    totalsSigma: row.totalsSigma,
     homePoints: row.homePoints,
     b2bPoints: row.b2bPoints,
-    handicapGap: row.handicapGap,
   };
 }

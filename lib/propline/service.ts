@@ -32,7 +32,7 @@ export type Notice = "blocked" | "error" | null;
 export type Quota = { used: number; remaining: number | null };
 
 export const ODDS_PATH = "/v1/sports/basketball_nba/odds";
-export const ODDS_PARAMS = { markets: "h2h,spreads,totals", bookmakers: "tippmix,pinnacle" };
+export const ODDS_PARAMS = { markets: "h2h,spreads,totals", bookmakers: "tippmix" };
 export const SCORES_PATH = "/v1/sports/basketball_nba/scores";
 export const SCORES_PARAMS = { days_from: "3" };
 

@@ -11,10 +11,8 @@ describe("DEFAULT_SETTINGS", () => {
       maxStakePct: 0.02,
       flatStakePct: 0.01,
       spreadSigma: 12,
-      totalsSigma: 19,
       homePoints: 2,
       b2bPoints: -2,
-      handicapGap: 0.03,
     }));
   it("passes validation", () => expect(validateSettings(DEFAULT_SETTINGS)).toEqual({ ok: true, value: DEFAULT_SETTINGS }));
 });
@@ -31,7 +29,7 @@ describe("validateSettings", () => {
   it("accepts full Kelly", () => expect(withField({ kellyFraction: 1 }).ok).toBe(true));
   it("rejects a max stake above 10%", () => expect(errorsOf({ maxStakePct: 0.11 })).toHaveProperty("maxStakePct"));
   it("rejects a non-positive spread sigma", () => expect(errorsOf({ spreadSigma: 0 })).toHaveProperty("spreadSigma"));
-  it("rejects a non-positive totals sigma", () => expect(errorsOf({ totalsSigma: -1 })).toHaveProperty("totalsSigma"));
+  it("ignores fields that were dropped", () => expect(withField({ totalsSigma: -1 })).toEqual({ ok: true, value: DEFAULT_SETTINGS }));
   it("rejects an unknown devig method", () => expect(errorsOf({ devigMethod: "shin" })).toHaveProperty("devigMethod"));
   it("rejects a bankroll that is not a whole number", () => expect(errorsOf({ bankroll: 1000.5 })).toHaveProperty("bankroll"));
   it("rejects text where a number is expected", () => expect(errorsOf({ evThreshold: "sok" })).toHaveProperty("evThreshold"));
