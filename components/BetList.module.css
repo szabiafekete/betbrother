@@ -1,0 +1,227 @@
+.title {
+  font-size: 2rem;
+  font-weight: 850;
+  font-variation-settings: var(--wdth-condensed);
+  text-transform: uppercase;
+  margin-block-end: var(--s-5);
+}
+
+.section {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variation-settings: var(--wdth-semi);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  padding-block-end: var(--s-2);
+  border-block-end: 2px solid var(--ink);
+  margin-block: var(--s-6) 0;
+}
+
+.section:first-of-type {
+  margin-block-start: 0;
+}
+
+.muted,
+.empty {
+  color: var(--ink-soft);
+  padding-block: var(--s-3);
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-align: start;
+  color: var(--ink-faint);
+  padding: var(--s-2) var(--s-3);
+  border-block-end: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--s-3);
+  border-block-end: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.num {
+  text-align: end !important;
+  white-space: nowrap;
+}
+
+.strong {
+  font-weight: 750;
+  font-variation-settings: var(--wdth-semi);
+}
+
+.date {
+  white-space: nowrap;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.legs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+
+.pick {
+  font-weight: 650;
+}
+
+.odds {
+  font-weight: 800;
+  font-variation-settings: var(--wdth-condensed);
+}
+
+.game,
+.note {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+}
+
+.note {
+  font-style: italic;
+  margin-block-start: var(--s-1);
+}
+
+.status {
+  font-weight: 650;
+  font-size: 0.875rem;
+  padding: 1px 6px;
+  border-radius: 2px;
+  border: 1px solid var(--rule-strong);
+}
+
+.status[data-status="won"] {
+  background: var(--silk-green);
+  color: var(--silk-green-ink);
+  border-color: var(--silk-green);
+}
+
+.status[data-status="lost"] {
+  background: var(--stock-sunk);
+}
+
+.flag {
+  display: block;
+  inline-size: max-content;
+  margin-block-start: var(--s-2);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--silk-amber);
+  color: var(--silk-amber-ink);
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+
+.overdue {
+  background: color-mix(in oklch, var(--silk-amber) 12%, transparent);
+}
+
+.actions {
+  text-align: end;
+  white-space: nowrap;
+}
+
+.actions button,
+.actions select {
+  min-block-size: 2.25rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--stock-raised);
+  border-radius: var(--radius);
+  padding: 0 var(--s-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.actions button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.settle {
+  display: inline-flex;
+  gap: var(--s-1);
+  margin-inline-end: var(--s-2);
+}
+
+.confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.quiet {
+  background: transparent !important;
+  border-color: transparent !important;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 52rem) {
+  .title {
+    font-size: 1.625rem;
+  }
+
+  .table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-1) var(--s-3);
+    padding-block: var(--s-3);
+    border-block-end: 1px solid var(--rule);
+  }
+
+  .table td {
+    padding: 0;
+    border: 0;
+    text-align: start !important;
+  }
+
+  .slipCell,
+  .actions {
+    grid-column: 1 / -1;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin-block-start: var(--s-2);
+  }
+
+  [data-label]::before {
+    content: attr(data-label) " ";
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    font-weight: 500;
+    margin-inline-end: var(--s-1);
+  }
+}

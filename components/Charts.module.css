@@ -1,0 +1,119 @@
+.figure {
+  margin: 0;
+}
+
+.plot {
+  position: relative;
+}
+
+.plot svg {
+  display: block;
+  overflow: visible;
+}
+
+.plot svg:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.grid {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.baseline {
+  stroke: var(--rule-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.axis {
+  fill: var(--ink-faint);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.axisTitle {
+  fill: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.crosshair {
+  stroke: var(--ink-faint);
+  stroke-width: 1;
+}
+
+.dot,
+.point {
+  fill: var(--ink);
+  stroke: var(--stock);
+  stroke-width: 2;
+}
+
+.hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.hit:focus-visible {
+  outline: none;
+  stroke: var(--focus);
+  stroke-width: 2;
+}
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  display: grid;
+  gap: 2px;
+  min-inline-size: 10rem;
+  padding: var(--s-2) var(--s-3);
+  background: var(--ink);
+  color: var(--stock);
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  box-shadow: 0 6px 18px -8px color-mix(in oklch, var(--ink) 60%, transparent);
+}
+
+.tooltip strong {
+  font-size: 1rem;
+  font-variation-settings: var(--wdth-semi);
+}
+
+.tableView {
+  margin-block-start: var(--s-3);
+  font-size: 0.875rem;
+}
+
+.tableView summary {
+  cursor: pointer;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.tableView table {
+  margin-block-start: var(--s-2);
+  border-collapse: collapse;
+}
+
+.tableView th,
+.tableView td {
+  text-align: end;
+  padding: var(--s-1) var(--s-3);
+  border-block-end: 1px solid var(--rule);
+}
+
+.tableView th {
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+  font-weight: 650;
+}

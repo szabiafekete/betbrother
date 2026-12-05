@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatHuf, formatNight, formatOdds, formatPct, formatSigned, formatTime, parseLine, parseOdds } from "./format";
+import { formatDate, formatDateTime, formatHuf, formatNight, formatOdds, formatPct, formatSigned, formatTime, parseLine, parseOdds } from "./format";
 
 describe("formatOdds", () => {
   it("uses two decimals and a decimal comma", () => expect(formatOdds(1.85)).toBe("1,85"));
@@ -45,4 +45,12 @@ describe("parseLine", () => {
     ["-4,5", -4.5], ["−4,5", -4.5], ["+4.5", 4.5], ["221,5", 221.5], ["7", 7], [" 3,5 ", 3.5],
   ])("parses %s", (input, expected) => expect(parseLine(input)).toBe(expected));
   it.each(["", "abc", "4,55", "--3"])("rejects %s", (input) => expect(parseLine(input)).toBeNull());
+});
+
+describe("formatDateTime", () => {
+  it("shows a short Budapest date and time", () => expect(formatDateTime("2026-12-05T22:10:00Z")).toBe("dec. 5. 23:10"));
+});
+
+describe("formatDate", () => {
+  it("shows a short Budapest date", () => expect(formatDate("2026-12-05T22:10:00Z")).toBe("dec. 5."));
 });

@@ -64,3 +64,16 @@ export function parseLine(input: string): number | null {
   if (!/^[+-]?\d+([.,]\d)?$/.test(text)) return null;
   return Number(text.replace(",", "."));
 }
+
+const dateTimeFormat = new Intl.DateTimeFormat("hu-HU", { timeZone: TIME_ZONE, month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+const dateFormat = new Intl.DateTimeFormat("hu-HU", { timeZone: TIME_ZONE, month: "short", day: "numeric" });
+
+/** "dec. 5. 23:10" in Budapest time. */
+export function formatDateTime(iso: string): string {
+  return dateTimeFormat.format(new Date(iso));
+}
+
+/** "dec. 5." in Budapest time. */
+export function formatDate(iso: string): string {
+  return dateFormat.format(new Date(iso));
+}

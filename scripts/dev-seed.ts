@@ -7,7 +7,11 @@ import { rmSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import * as schema from "@/db/schema";
-import { apiCalls, events, oddsSnapshots } from "@/db/schema";
+import type { AnyDb } from "@/db/client";
+import { apiCalls, events, modelPredictions, oddsSnapshots } from "@/db/schema";
+import { insertBet } from "@/lib/bets/repo";
+import { settlePending } from "@/lib/bets/settle";
+import { normalCdf } from "@/lib/math/models";
 import { sampleEvents, sampleOdds, sampleRatings } from "@/lib/demo/sample";
 import { applyMigrations } from "@/test/pglite";
 
@@ -56,6 +60,27 @@ async function main() {
     { endpoint: "odds", calledAt: now, httpStatus: 200, dailyUsed: 4, dailyRemaining: 996 },
     { endpoint: "scores", calledAt: now, httpStatus: 200, dailyUsed: 4, dailyRemaining: 996 },
   ]);
+  // Stored predictions for past games, and a few weeks of settled bets on them.
+  const anyDb = db as unknown as AnyDb;
+  await db.insert(modelPredictions).values(
+    past.map((g) => {
+      const margin = 2 + ratings.teams[g.homeTeam].att - ratings.teams[g.awayTeam].att;
+      return { eventId: g.id as string, computedAt: g.commenceTime as Date, homeWinProb: normalCdf(margin / 12), expectedMargin: margin, expectedTotal: 224.8 };
+    }),
+  );
+  const strategies = ["value", "kelly", "flat", "value", "handicap", "flat"] as const;
+  for (let k = 0; k < 24; k++) {
+    const g = past[(k * 7) % past.length];
+    const home = k % 3 !== 0;
+    const odds = Math.round((1.5 + ((k * 37) % 90) / 100) * 100) / 100;
+    await insertBet(anyDb, {
+      stake: 1000 + ((k * 300) % 1500),
+      strategy: strategies[k % strategies.length],
+      note: null,
+      legs: [{ eventId: g.id as string, market: "h2h", selection: home ? (g.homeTeam as string) : (g.awayTeam as string), point: null, oddsDecimal: odds, fairProbAtBet: 1 / odds + 0.02, evAtBet: 0.02 * odds }],
+    });
+  }
+  await settlePending(anyDb, now);
   await client.close();
   console.log(`seeded ${upcoming.length} upcoming and ${past.length} past games into ${dir}`);
 }
