@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** A password-protected Hungarian web app on Vercel that ranks the NBA slate by value using Tippmix odds against Pinnacle fair odds, and tracks bets per strategy.
+**Goal:** A password-protected Hungarian web app on Vercel that shows the NBA slate with Tippmix margins and fair odds next to an own rating model's probabilities, prices typed-in handicap/total lines, and tracks bets per strategy.
 
 **Architecture:** Next.js App Router with server components and route handlers. All PropLine calls go through one server module with a database-backed cache and quota guard. Pure math and analysis live in `lib/` with unit tests; pages only render what `lib/` returns.
 
@@ -16,19 +16,21 @@
 - All UI text in Hungarian. Copy goes through the `no-ai-slop` skill; layout and styling through the `impeccable` skill; charts follow the `dataviz` skill.
 - Odds shown and entered only as European decimal odds, two decimals, Hungarian decimal comma: `1,85`. American prices never reach the UI.
 - Money in HUF (`Intl.NumberFormat('hu-HU', { style: 'currency', currency: 'HUF', maximumFractionDigits: 0 })`), times in `Europe/Budapest`.
-- PropLine: base `https://api.prop-line.com`, header `X-API-Key`, sport `basketball_nba`, books `tippmix,pinnacle`, markets `h2h,spreads,totals`.
+- PropLine: base `https://api.prop-line.com`, header `X-API-Key`, sport `basketball_nba`, books `tippmix` only (user decision), markets `h2h,spreads,totals`. First scores call ever uses `days_from=30`, then `days_from=3`.
 - Quota: odds cache 10 min, scores cache 6 h, manual refresh at most every 2 min, hard stop at 900 own calls since 00:00 UTC or `X-Daily-Remaining` < 100.
 - Secrets only from env: `PROPLINE_API_KEY`, `DATABASE_URL`, `APP_PASSWORD`, `SESSION_SECRET`, `CRON_SECRET`. Never committed, never sent to the browser.
-- Settings defaults: devig `proportional`, EV threshold 3%, Kelly fraction 0.25, max stake 2%, flat stake 1%, spread σ 12, totals σ 19, home +2, back-to-back −2, handicap-gap flag 3 percentage points.
+- Settings defaults: devig `proportional`, EV threshold 3%, Kelly fraction 0.25, max stake 2%, flat stake 1%, spread σ 12, totals σ 19, home +2, back-to-back −2, rating shrink 5 games.
+- Strategy tags: `value`, `kelly`, `flat`, `handicap`, `totals`, `rest`, `manual`.
+- EV and stakes always use the model probability; Tippmix no-vig probability is display only.
 - Every PropLine request made during development needs the user's OK first and is counted in the task report.
 
 ## Review Focus
 
 1. Odds typed as `1,85`, `1.85` or `185`: the first two parse to 1.85, `185` and anything below 1.01 are rejected with a Hungarian error. Test in Task 1.
-2. A game where Tippmix has no price, or has only some markets: the game still appears with "nincs Tippmix ár" for the missing markets, no crash, no EV. Test in Task 5.
+2. A game where Tippmix has no price, or a team with no finished games yet: the game still appears; missing Tippmix odds show "nincs Tippmix ár", a team without results gets rating 0 and the row says "kevés adat". No crash. Tests in Tasks 5 and 6.
 3. API returns 429, 5xx, or a network error: the app shows the last cached data with its time and does not retry in a loop. Test in Task 3.
-4. A game postponed or never marked completed: its legs stay `pending`; after 48 hours past `commence_time` the bet list marks it "lejárt, ellenőrizd" for manual settling. Test in Task 6.
-5. Late games (01:00–04:00 Budapest) belong to the previous evening's slate: "Mai meccsek" shows games starting within the next 36 hours, grouped by NBA date (US Eastern calendar day). Test in Task 5.
+4. A game postponed or never marked completed: its legs stay `pending`; after 48 hours past `commence_time` the bet list marks it "lejárt, ellenőrizd" for manual settling. Test in Task 7.
+5. Late games (01:00–04:00 Budapest) belong to the previous evening's slate: "Mai meccsek" shows games starting within the next 36 hours, grouped by NBA date (US Eastern calendar day). Test in Task 6.
 
 ---
 
@@ -142,111 +144,145 @@ expect(formatPct(0.034)).toBe('3,4%');
 - [ ] **Step 4: Run** `npm test && npm run build`, then `npm run dev` and check with `curl -I localhost:3000/` → 307 to `/login`. Expected: PASS and redirect.
 - [ ] **Step 5: Commit** `feat: password login`.
 
-### Task 5: Slate analysis
+### Task 5: Rating model
 
 **Files:**
-- Create: `lib/analysis/fair.ts`, `lib/analysis/slate.ts`, `lib/analysis/rest.ts`
-- Test: `lib/analysis/fair.test.ts`, `lib/analysis/slate.test.ts`, `lib/analysis/rest.test.ts`
+- Create: `lib/model/ratings.ts`, `lib/model/predict.ts`, `lib/model/rest.ts`
+- Modify: `db/schema.ts` (add `modelPredictions`; strategy enum gains `handicap`, `totals`; settings gains `totalsSigma`, `ratingShrink`), `lib/settings.ts`, `lib/settings.test.ts`, `lib/propline/service.ts` (seed call), `lib/propline/service.test.ts`; regenerate `db/migrations/0000_init.sql` (nothing deployed yet)
+- Test: `lib/model/ratings.test.ts`, `lib/model/predict.test.ts`, `lib/model/rest.test.ts`
 
 **Interfaces:**
-- Consumes: Task 1 math, `OddsRow`/`EventRow` (Task 3), `Settings` (Task 2).
+- Consumes: `EventRow` (Task 3), `normalCdf` (Task 1), `Settings` (Task 2).
 - Produces:
-  - `fairProbs(odds: OddsRow[], eventId, market, point, method): { probs: Record<string, number>; source: 'pinnacle' | 'median' | 'tippmix' } | null`. For spreads/totals the reference must be on the same `point`; if Pinnacle's main line differs, use `spreadWinProb`/`overProb` from Pinnacle's line to price Tippmix's line, source stays `'pinnacle'`.
-  - `isBackToBack(team: string, commence: Date, events: EventRow[]): boolean` (team played on the previous US-Eastern calendar day).
-  - `type Selection = { eventId; market; outcome; point: number | null; tippmixOdds: number; fairProb: number | null; fairOdds: number | null; source; ev: number | null; kellyStake: number; flatStake: number; flags: ('value' | 'handicap-gap' | 'b2b')[]; modelProb: number | null }`
-  - `type MatchRow = { event: EventRow; nbaDate: string; tippmixMargin: Partial<Record<Market, number>>; bestEv: number | null; selections: Selection[]; missingMarkets: Market[] }`
-  - `buildSlate(events, odds, settings, now: Date): MatchRow[]`: games with `commence_time` in [now, now+36 h], sorted by `bestEv` desc then kickoff; `nbaDate` = US Eastern date.
-  - Handicap-gap flag: `|spreadWinProb(tippmix spread, σ) − tippmix no-vig h2h prob| ≥ 0.03`.
+  - `type Ratings = { mu: number; teams: Record<string, { att: number; def: number; games: number }> }`
+  - `fitRatings(games: EventRow[], opts: { homePoints: number; shrink: number }): Ratings` (uses only `completed` games)
+  - `isBackToBack(team: string, commence: Date, events: EventRow[]): boolean` (team has a game on the previous US-Eastern calendar day)
+  - `type Prediction = { expectedMargin: number; expectedTotal: number; homeWinProb: number; lowData: boolean }` (`lowData` when either team has < 3 games)
+  - `predict(event: EventRow, ratings: Ratings, events: EventRow[], s: Settings): Prediction`
+  - `handicapProb(side: 'home' | 'away', line: number, p: Prediction, sigma: number): number`
+  - `totalProb(side: 'over' | 'under', line: number, p: Prediction, sigma: number): number`
+  - `Settings` gains `totalsSigma` (19, (0, 50]) and `ratingShrink` (5, [0, 50]).
+  - Service: first scores call with no prior successful scores call uses `days_from=30`.
 
 - [ ] **Step 1: Write failing tests**
-  - Pinnacle present → `source: 'pinnacle'`; Pinnacle missing, two other books → `'median'`; only Tippmix → `'tippmix'` and `ev ≤ 0`.
-  - Event with Tippmix `h2h` only → `missingMarkets` = `['spreads', 'totals']`, no throw.
-  - A selection with fair 0.55 and Tippmix 1.95 gets `flags` containing `'value'` and `ev ≈ 0.0725`.
-  - Game at `2026-12-06T01:30:00Z` (02:30 Budapest) has `nbaDate` `2026-12-05`; game 40 h ahead is excluded.
-  - `isBackToBack` true when the team's previous game was the prior US-Eastern day.
-  - Sorting: higher `bestEv` first, `null` last.
+  - Synthetic league: A beats B by 10 at home and loses by 6 away, many times → `att_A − def_B` and margins reproduce: `predict` for A at home gives `expectedMargin ≈ 10` (±0.5) with `shrink: 0`.
+  - Shrink: one game, `shrink: 5` → ratings smaller in absolute value than with `shrink: 0`.
+  - `mu` equals mean points per team per game.
+  - A team with no games gets `att = def = 0` and `lowData: true`.
+  - `homeWinProb = normalCdf(expectedMargin / 12)`.
+  - Back-to-back: home team played the previous US-Eastern day → margin lower by 2 than without that game.
+  - `handicapProb('home', -4.5, {expectedMargin: 5.5}, 12)` = `normalCdf(1/12)`; `handicapProb('away', 4.5, …)` = `1 −` that.
+  - `totalProb('over', 221.5, {expectedTotal: 228}, 19)` = `normalCdf(6.5/19)`; under is the complement.
+  - Settings: defaults include `totalsSigma: 19`, `ratingShrink: 5`; `totalsSigma: 0` → error.
+  - Service: first `getScores` requests `days_from=30`; the next one after 6 h requests `days_from=3`.
+- [ ] **Step 2: Run** `npm test`. Expected: the new tests FAIL.
+- [ ] **Step 3: Implement.** Coordinate descent: update `mu`, then each `att_t = Σ residual / (n_t + shrink)`, each `def_t` likewise, until max change < 1e-6 or 500 sweeps.
+- [ ] **Step 4: Run** `npm test && npx tsc --noEmit`. Expected: PASS.
+- [ ] **Step 5: Commit** `feat: team rating model`.
+
+### Task 6: Slate analysis
+
+**Files:**
+- Create: `lib/analysis/slate.ts`, `lib/analysis/lines.ts`
+- Test: `lib/analysis/slate.test.ts`, `lib/analysis/lines.test.ts`
+
+**Interfaces:**
+- Consumes: Task 1 math, Task 3 rows, Task 5 model, `Settings`.
+- Produces:
+  - `type Side = { team: string; tippmixOdds: number | null; tippmixFairProb: number | null; tippmixFairOdds: number | null; modelProb: number; modelFairOdds: number; ev: number | null; kellyStake: number; flatStake: number; flags: ('value' | 'b2b' | 'low-data')[] }`
+  - `type MatchRow = { event: EventRow; nbaDate: string; tippmixMargin: number | null; prediction: Prediction; home: Side; away: Side; bestEv: number | null }`
+  - `buildSlate(events: EventRow[], odds: OddsRow[], ratings: Ratings, settings: Settings, now: Date): MatchRow[]` — games with `commence_time` in [now, now+36 h], `nbaDate` = US-Eastern date.
+  - `sortForView(rows: MatchRow[], view: 'tippmix' | 'model'): MatchRow[]` — tippmix: margin ascending, nulls last; model: `bestEv` descending, nulls last; ties by kickoff.
+  - `priceLine(input: { market: 'spreads' | 'totals'; side: 'home' | 'away' | 'over' | 'under'; line: number; odds: number }, p: Prediction, s: Settings): { prob: number; fairOdds: number; ev: number; kellyStake: number; flatStake: number }`
+
+- [ ] **Step 1: Write failing tests**
+  - Tippmix 2,48 / 1,41 → `tippmixMargin ≈ 0.112`, fair probabilities sum to 1.
+  - Side with model 0.55 and Tippmix 1,95 → `ev ≈ 0.0725`, flag `value`; model 0.50 at 1,95 → no `value` flag at threshold 3%.
+  - Game without Tippmix odds → `tippmixOdds: null`, `ev: null`, still listed.
+  - Game at `2026-12-06T01:30:00Z` → `nbaDate` `2026-12-05`; game 40 h ahead excluded; game already started excluded.
+  - `sortForView` orders both views as specified.
+  - `priceLine({ market: 'spreads', side: 'home', line: -4.5, odds: 1.87 }, { expectedMargin: 5.5, … }, defaults)` → `prob = normalCdf(1/12)`, `ev = prob × 1.87 − 1`.
 - [ ] **Step 2: Run** `npm test lib/analysis`. Expected: FAIL.
 - [ ] **Step 3: Implement.**
 - [ ] **Step 4: Run** `npm test`. Expected: PASS.
-- [ ] **Step 5: Commit** `feat: slate analysis with fair odds and flags`.
+- [ ] **Step 5: Commit** `feat: slate analysis with Tippmix and model views`.
 
-### Task 6: Settlement, closing odds and cron
+### Task 7: Settlement, closing odds and cron
 
 **Files:**
 - Create: `lib/bets/settle.ts`, `lib/bets/repo.ts`, `app/api/cron/daily/route.ts`, `vercel.json`
 - Test: `lib/bets/settle.test.ts`
 
 **Interfaces:**
-- Consumes: tables (Task 2), `getScores` (Task 3).
+- Consumes: tables (Task 2), `getScores` (Task 3), `devig` (Task 1).
 - Produces:
-  - `settleLeg(leg: { market; outcome; point }, event: { homeTeam; awayTeam; homeScore; awayScore }): 'won' | 'lost' | 'push'`
-  - `settleBet(legs: { result: LegResult | 'pending'; odds: number }[], stake: number): { status: BetStatus; profit: number }`: pushed legs count at 1.00; any pending → `pending`.
-  - `closingPrice(snapshots: (OddsRow & { fetchedAt: Date })[], commence: Date): { price: number; minutesBefore: number } | null`
-  - `clv(betOdds: number, closingFairProb: number): number` (= `betOdds * closingFairProb − 1`)
+  - `settleLeg(leg: { market; selection; point }, event: { homeTeam; awayTeam; homeScore; awayScore }): 'won' | 'lost' | 'push'` (spreads: selection is a team, `point` its handicap; totals: selection `Over`/`Under`)
+  - `settleBet(legs: { result: BetStatus; odds: number }[], stake: number): { status: BetStatus; profit: number }` — pushed legs count at 1.00; any pending → `pending`.
+  - `closingLine(snapshots: (OddsRow & { fetchedAt: Date })[], commence: Date, selection: string): { odds: number; fairProb: number; minutesBefore: number } | null` — last Tippmix h2h snapshot of both sides before tip, fair via proportional devig.
+  - `clv(betOdds: number, closingFairProb: number): number` (= `betOdds × closingFairProb − 1`)
   - `isOverdue(commence: Date, now: Date): boolean` (> 48 h and not completed)
-  - `settlePending(db, now): Promise<{ settled: number }>`
-- `vercel.json`: `{ "crons": [{ "path": "/api/cron/daily", "schedule": "0 9 * * *" }] }` (09:00 UTC, after US games end). Route checks `CRON_SECRET`, calls `getScores` then `settlePending`.
+  - `settlePending(db: AnyDb, now: Date): Promise<{ settled: number }>`
+- `vercel.json`: `{ "crons": [{ "path": "/api/cron/daily", "schedule": "0 9 * * *" }] }`. Route checks `Authorization: Bearer ${CRON_SECRET}`, calls `getScores` then `settlePending`.
 
-- [ ] **Step 1: Write failing tests:** home −5.5 with 110–100 → won; home −5.5 with 105–100 → lost; total over 210 with 105–105 → push; accumulator with one push → odds of the other legs; one lost leg → `lost`, profit = −stake; pending leg → `pending`; `closingPrice` picks the last snapshot before tip and reports minutes; snapshot after tip ignored; `isOverdue` at 49 h → true.
+- [ ] **Step 1: Write failing tests:** home −5.5 at 110–100 → won; at 105–100 → lost; Over 210 at 105–105 → push; accumulator with one push → odds of the other legs; one lost leg → `lost`, profit = −stake; pending leg → `pending`; `closingLine` picks the last pair before tip and reports minutes; snapshot after tip ignored; typed-in leg with no snapshots → `null`; `isOverdue` at 49 h → true. A PGlite test for `settlePending` settles a won single and leaves a game without score pending.
 - [ ] **Step 2: Run** `npm test lib/bets`. Expected: FAIL.
 - [ ] **Step 3: Implement.**
 - [ ] **Step 4: Run** `npm test && npm run build`. Expected: PASS.
 - [ ] **Step 5: Commit** `feat: bet settlement, closing odds and daily cron`.
 
-### Task 7: Design system and "Mai meccsek" page
+### Task 8: Design system and "Mai meccsek" page
 
 **Files:**
-- Create: `app/globals.css` (tokens), `app/(app)/layout.tsx` (nav: Mai meccsek, Fogadásaim, Statisztika, Stratégiák, Beállítások; quota "Mai API-kérések: N / 1000"), `app/(app)/page.tsx`, `components/SlateTable.tsx`, `components/BetForm.tsx`, `components/AccaBuilder.tsx`, `app/(app)/actions.ts`
+- Create: `app/globals.css` (tokens), `app/(app)/layout.tsx` (nav: Mai meccsek, Fogadásaim, Statisztika, Stratégiák, Beállítások; "Mai API-kérések: N / 1000"), `app/(app)/page.tsx`, `components/SlateTable.tsx`, `components/LineForm.tsx`, `components/BetForm.tsx`, `components/AccaBuilder.tsx`, `app/(app)/actions.ts`, `lib/model/store.ts`
 - Test: `lib/bets/validate.test.ts`, `lib/bets/validate.ts`
 
 **Interfaces:**
-- Consumes: `getOdds`, `getQuota` (Task 3), `buildSlate` (Task 5), `getSettings` (Task 2), `parseOdds`/`formatOdds`/`formatHuf` (Task 1).
-- Produces: server action `createBet(input): Promise<{ ok: true; id: number } | { ok: false; errors: Record<string, string> }>`; `validateBet(input: unknown)` checks stake ≥ 100 HUF, odds via `parseOdds`, 1–20 legs, no two legs on the same event and market.
+- Consumes: `getOdds`, `getScores`, `getQuota` (Task 3), `fitRatings`/`predict` (Task 5), `buildSlate`/`sortForView`/`priceLine` (Task 6), `getSettings` (Task 2), formatters (Task 1).
+- Produces: server actions `createBet(input)` → `{ ok: true; id } | { ok: false; errors }`, `refreshOdds()`; `validateBet(input: unknown)`: stake ≥ 100 HUF, odds via `parseOdds`, 1–20 legs, no two legs on the same event and market, handicap/total line a multiple of 0.5; `savePredictions(db, rows: MatchRow[], now)` upserts `model_predictions` for games not yet started.
 
 - [ ] **Step 1: Run the impeccable skill** to set the visual direction and tokens for a dense, data-first tool UI; show the user a screenshot of the empty layout for approval before building the table.
-- [ ] **Step 2: Write failing tests** for `validateBet` (stake 50 → error "Legalább 100 Ft."; odds `185` → error; two legs same event+market → error; valid single passes).
+- [ ] **Step 2: Write failing tests** for `validateBet` (stake 50 → "Legalább 100 Ft."; odds `185` → error; two legs same event+market → error; line 4,3 → error; valid single passes).
 - [ ] **Step 3: Run** `npm test lib/bets/validate.test.ts`. Expected: FAIL.
-- [ ] **Step 4: Implement** the page: table columns kezdés, meccs, piac, Tippmix, fair, árrés, EV%, javasolt tét; filters (piac, csak value); row expand with all markets and line movement from snapshots; "Frissítés" button with cooldown; "Fogadás rögzítése" opens `BetForm` prefilled, odds editable; `AccaBuilder` shows combined odds and EV with a warning when EV < 0. Missing markets show "nincs Tippmix ár". Stale data shows "Utolsó frissítés: HH:mm".
-- [ ] **Step 5: Run** `npm test && npm run build`, then screenshot `/` with fixture data via Playwright. Expected: PASS; screenshot shows decimal odds with commas.
+- [ ] **Step 4: Implement** the page: view switch (Tippmix / Modell), table per Task 6 view, "csak value" filter, "Frissítés" with cooldown, stale notice "Utolsó frissítés: HH:mm", quota notice when blocked. Row expands to Tippmix line movement and `LineForm` (piac, oldal, vonal, Tippmix szorzó → esély, EV, tét, "Fogadás rögzítése"). `BetForm` prefilled, odds editable. `AccaBuilder` shows combined odds and model EV with a warning when EV < 0.
+- [ ] **Step 5: Run** `npm test && npm run build`, screenshot `/` with fixture data via Playwright. Expected: PASS; odds shown with decimal commas.
 - [ ] **Step 6: Run the no-ai-slop skill** on all UI strings on this page; apply edits.
-- [ ] **Step 7: Commit** `feat: slate page with bet logging`.
+- [ ] **Step 7: Commit** `feat: slate page with model view, line pricing and bet logging`.
 
-### Task 8: "Fogadásaim" and "Statisztika"
+### Task 9: "Fogadásaim" and "Statisztika"
 
 **Files:**
-- Create: `app/(app)/fogadasok/page.tsx`, `app/(app)/statisztika/page.tsx`, `components/BankrollChart.tsx`, `lib/bets/stats.ts`
-- Test: `lib/bets/stats.test.ts`
+- Create: `app/(app)/fogadasok/page.tsx`, `app/(app)/statisztika/page.tsx`, `components/BankrollChart.tsx`, `components/CalibrationChart.tsx`, `lib/bets/stats.ts`, `lib/model/calibration.ts`
+- Test: `lib/bets/stats.test.ts`, `lib/model/calibration.test.ts`
 
 **Interfaces:**
-- Produces: `strategyStats(bets: BetWithLegs[]): Record<Strategy, { count; staked; profit; roi; hitRate; expectedHitRate; avgClv: number | null }>`, `bankrollSeries(bets, start: number): { date: string; bankroll: number }[]`. Server actions `settleManually(id, status)`, `deleteBet(id)`.
+- Produces: `strategyStats(bets: BetWithLegs[]): Record<Strategy, { count; staked; profit; roi; hitRate; expectedHitRate; avgClv: number | null }>`, `bankrollSeries(bets, start: number): { date: string; bankroll: number }[]`, `calibration(rows: { prob: number; won: boolean }[]): { buckets: { from: number; to: number; predicted: number; actual: number; n: number }[]; brier: number }`. Server actions `settleManually(id, status)`, `deleteBet(id)`.
 
-- [ ] **Step 1: Write failing tests:** two bets (won 1000 @2,00, lost 1000) → profit 0, ROI 0, hit rate 0.5; `expectedHitRate` = mean of `fair_prob_at_bet`; void bets excluded from ROI; `bankrollSeries` ordered by `settled_at`.
-- [ ] **Step 2: Run** `npm test lib/bets/stats.test.ts`. Expected: FAIL.
-- [ ] **Step 3: Implement** stats and pages. Bet list: open bets first, overdue ones marked "lejárt, ellenőrizd", manual settle/delete with confirm. Chart per the dataviz skill.
+- [ ] **Step 1: Write failing tests:** two bets (won 1000 @2,00, lost 1000) → profit 0, ROI 0, hit rate 0.5; `expectedHitRate` = mean `fair_prob_at_bet`; void bets excluded from ROI; `bankrollSeries` ordered by `settled_at`; calibration of `[0.7 won, 0.7 lost, 0.2 lost]` → bucket 0.7–0.8 actual 0.5, n 2; Brier = mean squared error.
+- [ ] **Step 2: Run** `npm test lib/bets lib/model/calibration.test.ts`. Expected: FAIL.
+- [ ] **Step 3: Implement** stats and pages. Bet list: open first, overdue marked "lejárt, ellenőrizd", manual settle/delete with confirm. Charts per the dataviz skill.
 - [ ] **Step 4: Run** `npm test && npm run build`, screenshot both pages. Expected: PASS.
-- [ ] **Step 5: Run no-ai-slop** on the copy; commit `feat: bet list and per-strategy stats`.
+- [ ] **Step 5: Run no-ai-slop** on the copy; commit `feat: bet list, per-strategy stats and model check`.
 
-### Task 9: "Stratégiák" and "Beállítások"
+### Task 10: "Stratégiák" and "Beállítások"
 
 **Files:**
 - Create: `app/(app)/strategiak/page.tsx`, `content/strategiak.ts`, `app/(app)/beallitasok/page.tsx`, `app/(app)/beallitasok/actions.ts`
 
 **Interfaces:**
 - Consumes: `validateSettings`, `getSettings` (Task 2).
-- `content/strategiak.ts` exports one entry per strategy from the spec table: `{ id: Strategy | 'clv' | 'acca' | 'margin'; title; whatItDoes; whenToUse; params: { name; default; suggestion }[] }`, all Hungarian, written and then edited with no-ai-slop. Each entry states plainly that value is a long-run edge, not a sure win.
+- `content/strategiak.ts` exports one entry per strategy tag plus `margin`, `model`, `clv`, `acca`: `{ id; title; whatItDoes; whenToUse; params: { name; default; suggestion }[] }`, Hungarian, edited with no-ai-slop. Each entry states plainly that value is a long-run edge, not a sure win, and the model entry says it is rough until it has many results.
 
-- [ ] **Step 1: Write** the content, run no-ai-slop on it, show the text to the user for approval.
+- [ ] **Step 1: Write** the content, run no-ai-slop, show the text to the user for approval.
 - [ ] **Step 2: Implement** both pages; settings form shows field errors from `validateSettings`.
 - [ ] **Step 3: Run** `npm test && npm run build`, screenshot both pages. Expected: PASS.
 - [ ] **Step 4: Commit** `feat: strategy guide and settings`.
 
-### Task 10: Deploy readiness
+### Task 11: Deploy readiness
 
 **Files:**
-- Modify: `README.md` (Hungarian deploy guide: import repo in Vercel, add Neon from Marketplace, set env vars, run migration with `npx drizzle-kit migrate`)
-- Modify: `package.json` (`"db:migrate"` script)
+- Modify: `README.md` (Hungarian deploy guide: import repo in Vercel, add Neon from Marketplace, set env vars, run `npm run db:migrate`)
 
-- [ ] **Step 1: Run** the impeccable audit on all pages and fix what it finds (contrast, mobile width 375 px, keyboard focus).
+- [ ] **Step 1: Run** the impeccable audit on all pages and fix what it finds (contrast, 375 px width, keyboard focus).
 - [ ] **Step 2: Run** `npm test && npm run build && npx tsc --noEmit`. Expected: all pass.
-- [ ] **Step 3: Grep** for the API key and `.env` files in git: `git grep -n "a0144521"` and `git ls-files | grep -E '^\.env'` (only `.env.example`). Expected: no matches.
-- [ ] **Step 4: Commit** `docs: deploy guide`, push, and give the user the Vercel steps.
+- [ ] **Step 3: Check** `git grep -n "a0144521"` and `git ls-files | grep -E '^\.env'` (only `.env.example`). Expected: no key.
+- [ ] **Step 4: Commit** `docs: deploy guide`, push, give the user the Vercel steps.
