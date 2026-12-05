@@ -53,7 +53,7 @@ function BetTable({ bets }: { bets: BetView[] }) {
             <TableHead className="hidden md:table-cell">Rögzítve</TableHead>
             <TableHead>Szelvény</TableHead>
             <TableHead className="hidden lg:table-cell">Stratégia</TableHead>
-            <TableHead className="text-right">Tét</TableHead>
+            <TableHead className="hidden text-right sm:table-cell">Tét</TableHead>
             <TableHead className="hidden text-right sm:table-cell">Szorzó</TableHead>
             <TableHead>Állapot</TableHead>
             <TableHead className="text-right">Profit</TableHead>
@@ -105,7 +105,7 @@ function BetRow({ bet }: { bet: BetView }) {
   return (
     <TableRow className={bet.overdue ? "bg-amber-50 dark:bg-amber-950/30" : undefined}>
       <TableCell className="hidden align-top text-muted-foreground tabular-nums md:table-cell">{formatDateTime(bet.createdAt.toISOString())}</TableCell>
-      <TableCell className="max-w-0 min-w-40 align-top whitespace-normal">
+      <TableCell className="max-w-0 min-w-32 align-top whitespace-normal sm:min-w-40">
         <ul className="grid gap-1.5">
           {bet.legs.map((l, i) => (
             <li key={i}>
@@ -118,10 +118,15 @@ function BetRow({ bet }: { bet: BetView }) {
           ))}
         </ul>
         {bet.note && <span className="mt-1 block text-xs text-muted-foreground italic">{bet.note}</span>}
-        <span className="mt-1 block text-xs text-muted-foreground lg:hidden">{STRATEGY_LABELS[bet.strategy]}</span>
+        <span className="mt-1 block text-xs text-muted-foreground lg:hidden">
+          <span className="tabular-nums sm:hidden">
+            {formatHuf(bet.stake)} × {formatOdds(bet.totalOdds)} ·{" "}
+          </span>
+          {STRATEGY_LABELS[bet.strategy]}
+        </span>
       </TableCell>
       <TableCell className="hidden align-top lg:table-cell">{STRATEGY_LABELS[bet.strategy]}</TableCell>
-      <TableCell className="text-right align-top tabular-nums">{formatHuf(bet.stake)}</TableCell>
+      <TableCell className="hidden text-right align-top tabular-nums sm:table-cell">{formatHuf(bet.stake)}</TableCell>
       <TableCell className="hidden text-right align-top font-medium tabular-nums sm:table-cell">{formatOdds(bet.totalOdds)}</TableCell>
       <TableCell className="align-top">
         <div className="flex flex-col items-start gap-1">
