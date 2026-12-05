@@ -18,6 +18,7 @@ import { formatDateTime, formatHuf, formatOdds, formatPct, formatTime, teamNickn
 import type { SlateData } from "@/lib/slate/load";
 import { cn } from "@/lib/utils";
 import type { SlipLeg } from "../slip";
+import { TeamLogo } from "../team-logo";
 import { BetSlip } from "./bet-slip";
 import { GameDetails } from "./game-details";
 import { SectionCards } from "./section-cards";
@@ -268,6 +269,7 @@ function TeamCell({ side, home, lowData, view, ready }: { side: SideView; home: 
   return (
     <div className="flex flex-col gap-1">
       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+        <TeamLogo team={side.team} />
         <span className="font-medium">
           <span className="hidden sm:inline">{side.team}</span>
           <span className="sm:hidden" aria-hidden="true">

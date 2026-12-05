@@ -353,6 +353,8 @@ Recharts inside shadcn's ChartContainer. Each chart has one series in `var(--pri
 ### Feedback
 Toasts are stock sonner with Lucide icons (success, info, warning, error). They confirm refreshes, logged bets ("Rögzítve: egyes, 2 240 Ft × 2,48."), settlements and deletes. Persistent problems (quota exhausted, API down, model without data) use the stock Alert at the top of the page, destructive only for errors. Empty states are a dashed 10px box with centred 14px Pencil Grey text that says what to do next.
 
+**Team logos.** Every team name in the games table (20 px), the slip (24 px) and the bet list (16 px) carries its ESPN logo, served resized from `a.espncdn.com/combiner/i` (64 px source). Light mode uses the `500` set, dark mode the `500-dark` set. Logos are decorative (`alt=""`): the name always sits next to them. Unknown names and over/under picks show no logo.
+
 ## Do's and Don'ts
 
 ### Do:

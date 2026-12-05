@@ -7,6 +7,7 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { removeBet, settleBetByHand } from "@/app/(app)/fogadasok/actions";
 import { STRATEGY_LABELS } from "@/components/slip";
+import { TeamLogo } from "@/components/team-logo";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -109,6 +110,7 @@ function BetRow({ bet }: { bet: BetView }) {
         <ul className="grid gap-1.5">
           {bet.legs.map((l, i) => (
             <li key={i}>
+              {l.team && <TeamLogo team={l.team} size={16} className="mr-1.5 inline-block align-[-3px]" />}
               <span className="font-medium">{l.label}</span> <span className="tabular-nums">{formatOdds(l.odds)}</span>
               <span className="block text-xs text-muted-foreground">
                 {l.game} · {formatDateTime(l.commenceIso)}

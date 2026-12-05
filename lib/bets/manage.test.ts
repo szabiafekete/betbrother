@@ -26,7 +26,8 @@ describe("listBets", () => {
     await manualSettle(db, b, "won", now);
     const list = await listBets(db, now);
     expect(list.map((x) => x.id)).toEqual([a, b]);
-    expect(list[1].legs[0]).toMatchObject({ label: "Több mint 221,5", game: "Denver Nuggets – Sacramento Kings", odds: 1.9 });
+    expect(list[1].legs[0]).toMatchObject({ label: "Több mint 221,5", team: null, game: "Denver Nuggets – Sacramento Kings", odds: 1.9 });
+    expect(list[0].legs[0].team).toBe("Utah Jazz");
     expect(list[0].overdue).toBe(true);
   });
 });

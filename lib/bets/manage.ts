@@ -7,6 +7,8 @@ import type { BetSummary } from "./stats";
 
 export type LegView = {
   label: string;
+  /** The picked team, or null for an over/under pick. */
+  team: string | null;
   game: string;
   odds: number;
   result: BetStatus;
@@ -43,6 +45,7 @@ export async function listBets(db: AnyDb, now: Date): Promise<BetView[]> {
       overdue: b.status === "pending" && mine.some((l) => !l.event.completed && isOverdue(l.event.commenceTime, now)),
       legs: mine.map(({ leg, event }) => ({
         label: legLabel(leg),
+        team: leg.market === "totals" ? null : leg.selection,
         game: `${event.homeTeam} – ${event.awayTeam}`,
         odds: leg.oddsDecimal,
         result: leg.result,

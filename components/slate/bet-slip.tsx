@@ -18,6 +18,7 @@ import { accumulator } from "@/lib/math/odds";
 import { flatStake, kellyStake } from "@/lib/math/stake";
 import type { Settings } from "@/lib/settings";
 import { defaultStrategy, STRATEGY_LABELS, type SlipLeg, type StrategyKey } from "../slip";
+import { TeamLogo } from "../team-logo";
 
 function suggestedStake(legs: SlipLeg[], s: Settings): number {
   const flat = flatStake(s.bankroll, s.flatStakePct);
@@ -96,7 +97,8 @@ export function BetSlip({ legs, settings, onChange, onSaved }: { legs: SlipLeg[]
           <form id={`${id}-form`} className="grid gap-4 overflow-y-auto px-4" onSubmit={(e) => (e.preventDefault(), submit())}>
             <ul className="grid gap-3">
               {legs.map((l, i) => (
-                <li key={l.key} className="grid grid-cols-[1fr_5.5rem_auto] items-center gap-2">
+                <li key={l.key} className="grid grid-cols-[auto_1fr_5.5rem_auto] items-center gap-2">
+                  {l.market === "totals" ? <span className="size-6" aria-hidden="true" /> : <TeamLogo team={l.selection} size={24} />}
                   <div className="min-w-0">
                     <p className="truncate font-medium">{l.label}</p>
                     <p className="truncate text-xs text-muted-foreground">
