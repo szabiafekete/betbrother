@@ -41,3 +41,9 @@ export function checkPassword(input: string, expected: string): boolean {
 export function isPublicPath(pathname: string): boolean {
   return pathname === "/login" || pathname.startsWith("/api/cron/");
 }
+
+/** Vercel cron sends `Authorization: Bearer <CRON_SECRET>`. */
+export function isCronAuthorized(header: string | null, secret: string): boolean {
+  if (!secret || !header) return false;
+  return checkPassword(header, `Bearer ${secret}`);
+}

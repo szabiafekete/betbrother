@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkPassword, createSession, isPublicPath, verifySession } from "./auth";
+import { checkPassword, createSession, isCronAuthorized, isPublicPath, verifySession } from "./auth";
 
 const SECRET = "a-long-random-secret-for-tests-only-123456";
 
@@ -36,4 +36,12 @@ describe("checkPassword", () => {
 describe("isPublicPath", () => {
   it.each(["/login", "/api/cron/daily"])("lets %s through", (p) => expect(isPublicPath(p)).toBe(true));
   it.each(["/", "/fogadasok", "/loginx", "/api/bets"])("protects %s", (p) => expect(isPublicPath(p)).toBe(false));
+});
+
+describe("isCronAuthorized", () => {
+  const secret = "cron-secret-of-reasonable-length-1234";
+  it("accepts the bearer secret", () => expect(isCronAuthorized(`Bearer ${secret}`, secret)).toBe(true));
+  it("rejects a wrong secret", () => expect(isCronAuthorized("Bearer nope", secret)).toBe(false));
+  it("rejects a missing header", () => expect(isCronAuthorized(null, secret)).toBe(false));
+  it("rejects everything when no secret is configured", () => expect(isCronAuthorized("Bearer ", "")).toBe(false));
 });
