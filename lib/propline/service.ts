@@ -16,7 +16,10 @@ export type CallLog = {
 
 export interface ProplineRepo {
   lastCall(endpoint: Endpoint): Promise<CallLog | null>;
+  /** Last call that returned 2xx and was stored without error. */
   lastSuccessAt(endpoint: Endpoint): Promise<Date | null>;
+  /** Latest known X-Daily-Remaining since `since` (calls that failed carry none). */
+  lastRemainingSince(since: Date): Promise<number | null>;
   callsSince(since: Date): Promise<number>;
   logCall(row: CallLog): Promise<void>;
   /** Take a short lease so two page loads cannot both call the API. */
@@ -70,32 +73,36 @@ export function createProplineService(deps: { repo: ProplineRepo; fetcher: typeo
   ): Promise<{ called: boolean; notice: Notice }> {
     const now = deps.now();
     const since = utcMidnight(now);
-    const last = await repo.lastCall(endpoint);
-    const lastToday = await latestCallToday(since);
-    const decision = quotaDecision({
-      callsSinceUtcMidnight: await repo.callsSince(since),
-      lastRemaining: lastToday?.dailyRemaining ?? null,
-      lastCallAt: last?.calledAt ?? null,
-      ttlMs,
-      force,
-      now,
-    });
+    const decide = async () =>
+      quotaDecision({
+        callsSinceUtcMidnight: await repo.callsSince(since),
+        lastRemaining: await repo.lastRemainingSince(since),
+        lastCallAt: (await repo.lastCall(endpoint))?.calledAt ?? null,
+        ttlMs,
+        force,
+        now,
+      });
+    const decision = await decide();
     if (decision === "blocked") return { called: false, notice: "blocked" };
     if (decision === "use-cache") return { called: false, notice: null };
     if (!(await repo.tryLock(endpoint, new Date(now.getTime() + LOCK_MS), now))) return { called: false, notice: null };
     try {
+      // Another request may have fetched between our check and the lease.
+      const recheck = await decide();
+      if (recheck !== "call") return { called: false, notice: recheck === "blocked" ? "blocked" : null };
+
       const res = await proplineGet<T>(path, params, apiKey, fetcher);
-      await repo.logCall({
-        endpoint,
-        calledAt: now,
-        httpStatus: res.status,
-        dailyUsed: res.dailyUsed,
-        dailyRemaining: res.dailyRemaining,
-        error: res.ok ? null : res.error,
-      });
-      if (!res.ok) return { called: false, notice: "error" };
-      await store(res.body, now);
-      return { called: true, notice: null };
+      let error = res.ok ? null : res.error;
+      if (res.ok) {
+        try {
+          await store(res.body, now);
+        } catch (err) {
+          error = `store failed: ${err instanceof Error ? err.message : String(err)}`;
+        }
+      }
+      // Logged after storing, so a call only counts as a success once its data is saved.
+      await repo.logCall({ endpoint, calledAt: now, httpStatus: res.status, dailyUsed: res.dailyUsed, dailyRemaining: res.dailyRemaining, error });
+      return error === null ? { called: true, notice: null } : { called: false, notice: "error" };
     } finally {
       await repo.releaseLock(endpoint);
     }

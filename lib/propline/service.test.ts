@@ -10,14 +10,21 @@ class MemoryRepo implements ProplineRepo {
   events = new Map<string, EventRow>();
   odds: OddsRow[] = [];
   locks = new Map<Endpoint, Date>();
+  failNextSave = false;
+  /** Runs after a lease is granted, to simulate another request finishing in between. */
+  onLock: (() => void) | null = null;
 
   async lastCall(endpoint: Endpoint) {
     const mine = this.calls.filter((c) => c.endpoint === endpoint);
     return mine.at(-1) ?? null;
   }
   async lastSuccessAt(endpoint: Endpoint) {
-    const ok = this.calls.filter((c) => c.endpoint === endpoint && c.httpStatus === 200);
+    const ok = this.calls.filter((c) => c.endpoint === endpoint && c.httpStatus === 200 && c.error === null);
     return ok.at(-1)?.calledAt ?? null;
+  }
+  async lastRemainingSince(since: Date) {
+    const known = this.calls.filter((c) => c.calledAt >= since && c.dailyRemaining !== null);
+    return known.at(-1)?.dailyRemaining ?? null;
   }
   async callsSince(since: Date) {
     return this.calls.filter((c) => c.calledAt >= since).length;
@@ -29,12 +36,17 @@ class MemoryRepo implements ProplineRepo {
     const held = this.locks.get(endpoint);
     if (held && held > now) return false;
     this.locks.set(endpoint, until);
+    this.onLock?.();
     return true;
   }
   async releaseLock(endpoint: Endpoint) {
     this.locks.delete(endpoint);
   }
   async saveOdds(data: { events: EventRow[]; odds: OddsRow[] }) {
+    if (this.failNextSave) {
+      this.failNextSave = false;
+      throw new Error("db down");
+    }
     for (const e of data.events) this.events.set(e.id, { ...this.events.get(e.id), ...e });
     this.odds.push(...changedRows(this.odds, data.odds));
   }
@@ -44,6 +56,10 @@ class MemoryRepo implements ProplineRepo {
     return { events, odds: this.odds.filter((o) => ids.has(o.eventId)) };
   }
   async saveScores(rows: EventRow[]) {
+    if (this.failNextSave) {
+      this.failNextSave = false;
+      throw new Error("db down");
+    }
     for (const e of rows) this.events.set(e.id, e);
   }
 }
@@ -115,6 +131,36 @@ describe("getOdds", () => {
     expect(fetcher).toHaveBeenCalledTimes(2);
   });
 
+  it("keeps the previous odds when storing new odds fails", async () => {
+    fetcher.mockResolvedValueOnce(json(oddsFixture));
+    await service().getOdds({ force: false });
+    advance(20 * MIN);
+    repo.failNextSave = true;
+    fetcher.mockResolvedValueOnce(json(oddsFixture));
+    const r = await service().getOdds({ force: false });
+    expect(r.notice).toBe("error");
+    expect(r.fetchedAt).toEqual(new Date("2026-12-05T21:00:00Z"));
+    expect(r.data.odds.length).toBeGreaterThan(0);
+    expect(repo.calls.at(-1)).toMatchObject({ httpStatus: 200, error: "store failed: db down" });
+  });
+
+  it("does not call again when another request fetched while it waited for the lease", async () => {
+    repo.onLock = () => {
+      repo.onLock = null;
+      repo.calls.push({ endpoint: "odds", calledAt: clock, httpStatus: 200, dailyUsed: 3, dailyRemaining: 997, error: null });
+    };
+    await service().getOdds({ force: false });
+    expect(fetcher).not.toHaveBeenCalled();
+  });
+
+  it("keeps the remaining-count stop after a failed call", async () => {
+    repo.calls.push({ endpoint: "scores", calledAt: new Date("2026-12-05T10:00:00Z"), httpStatus: 200, dailyUsed: 950, dailyRemaining: 50, error: null });
+    repo.calls.push({ endpoint: "odds", calledAt: new Date("2026-12-05T20:00:00Z"), httpStatus: null, dailyUsed: null, dailyRemaining: null, error: "fetch failed" });
+    const r = await service().getOdds({ force: false });
+    expect(r.notice).toBe("blocked");
+    expect(fetcher).not.toHaveBeenCalled();
+  });
+
   it("logs a network error and serves the cache", async () => {
     fetcher.mockRejectedValueOnce(new TypeError("fetch failed"));
     const r = await service().getOdds({ force: false });
@@ -148,6 +194,16 @@ describe("getOdds", () => {
 });
 
 describe("getScores", () => {
+  it("seeds 30 days again if storing the first results failed", async () => {
+    repo.failNextSave = true;
+    fetcher.mockResolvedValueOnce(json(scoresFixture));
+    await service().getScores();
+    advance(6 * 60 * MIN + 1);
+    fetcher.mockResolvedValueOnce(json(scoresFixture));
+    await service().getScores();
+    expect(String(fetcher.mock.calls[1][0])).toContain("days_from=30");
+  });
+
   it("loads 30 days of results on the first call, then 3", async () => {
     fetcher.mockResolvedValueOnce(json(scoresFixture));
     await service().getScores();

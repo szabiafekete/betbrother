@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkPassword, createSession, isCronAuthorized, isPublicPath, verifySession } from "./auth";
+import { checkPassword, createSession, isCronAuthorized, isPublicPath, safeNext, verifySession } from "./auth";
 
 const SECRET = "a-long-random-secret-for-tests-only-123456";
 
@@ -44,4 +44,11 @@ describe("isCronAuthorized", () => {
   it("rejects a wrong secret", () => expect(isCronAuthorized("Bearer nope", secret)).toBe(false));
   it("rejects a missing header", () => expect(isCronAuthorized(null, secret)).toBe(false));
   it("rejects everything when no secret is configured", () => expect(isCronAuthorized("Bearer ", "")).toBe(false));
+});
+
+describe("safeNext", () => {
+  it.each([["/fogadasok", "/fogadasok"], ["/", "/"], ["//evil.com", "/"], ["/\\evil.com", "/"], ["https://evil.com", "/"], ["", "/"], [null, "/"]])(
+    "%s → %s",
+    (input, expected) => expect(safeNext(input)).toBe(expected),
+  );
 });

@@ -38,4 +38,6 @@ describe("validateBet", () => {
     expect(r.ok && r.value.note).toBe("késői meccs");
   });
   it("rejects garbage", () => expect(validateBet("x").ok).toBe(false));
+  it("caps the potential payout", () =>
+    expect(errorsOf({ ...base, stake: "5000000", legs: [{ ...leg, odds: "999,00" }] })).toHaveProperty("stake"));
 });

@@ -1,4 +1,4 @@
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, isNotNull } from "drizzle-orm";
 import type { AnyDb } from "@/db/client";
 import { betLegs, bets, events, oddsSnapshots, type BetStatus, type Market, type Strategy } from "@/db/schema";
 
@@ -43,6 +43,16 @@ export async function loadPendingBets(db: AnyDb) {
   }));
 }
 
+/** Pending legs (in any bet) whose game has a final score. */
+export async function loadGradableLegs(db: AnyDb) {
+  const rows = await db
+    .select({ leg: betLegs, event: events })
+    .from(betLegs)
+    .innerJoin(events, eq(betLegs.eventId, events.id))
+    .where(and(eq(betLegs.result, "pending"), eq(events.completed, true), isNotNull(events.homeScore), isNotNull(events.awayScore)));
+  return rows.map((r) => ({ ...r.leg, event: r.event }));
+}
+
 export async function tippmixH2hSnapshots(db: AnyDb, eventId: string) {
   return db
     .select()
@@ -53,7 +63,7 @@ export async function tippmixH2hSnapshots(db: AnyDb, eventId: string) {
 export async function updateLegResult(
   db: AnyDb,
   legId: number,
-  v: { result: BetStatus; closingOddsDecimal: number | null; closingFairProb: number | null; clv: number | null },
+  v: { result: BetStatus; closingOddsDecimal: number | null; closingFairProb: number | null; closingMinutesBefore: number | null; clv: number | null },
 ) {
   await db.update(betLegs).set(v).where(eq(betLegs.id, legId));
 }

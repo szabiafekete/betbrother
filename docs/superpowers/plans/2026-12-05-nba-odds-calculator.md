@@ -284,5 +284,5 @@ expect(formatPct(0.034)).toBe('3,4%');
 
 - [ ] **Step 1: Run** the impeccable audit on all pages and fix what it finds (contrast, 375 px width, keyboard focus).
 - [ ] **Step 2: Run** `npm test && npm run build && npx tsc --noEmit`. Expected: all pass.
-- [ ] **Step 3: Check** `git grep -n "a0144521"` and `git ls-files | grep -E '^\.env'` (only `.env.example`). Expected: no key.
+- [ ] **Step 3: Check** `git grep -n "<first 8 characters of the API key>"` and `git ls-files | grep -E '^\.env'` (only `.env.example`). Expected: no key.
 - [ ] **Step 4: Commit** `docs: deploy guide`, push, give the user the Vercel steps.

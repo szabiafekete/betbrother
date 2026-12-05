@@ -22,3 +22,9 @@ export async function runMigrations(url: string): Promise<void> {
   ]);
   await migrate(drizzle(neon(url)), { migrationsFolder: MIGRATIONS });
 }
+
+/** Migrate locally and on production deploys; never from a Vercel preview build. */
+export function shouldMigrate(env: Record<string, string | undefined>): boolean {
+  if (!env.DATABASE_URL) return false;
+  return !env.VERCEL_ENV || env.VERCEL_ENV === "production";
+}

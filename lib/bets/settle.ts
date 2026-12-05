@@ -2,7 +2,7 @@ import { devig } from "@/lib/math/odds";
 import type { AnyDb } from "@/db/client";
 import type { BetStatus, Market } from "@/db/schema";
 import type { OddsRow } from "@/lib/propline/types";
-import { loadPendingBets, tippmixH2hSnapshots, updateBetResult, updateLegResult } from "./repo";
+import { loadGradableLegs, loadPendingBets, tippmixH2hSnapshots, updateBetResult, updateLegResult } from "./repo";
 
 export type LegResult = "won" | "lost" | "push";
 type ScoredGame = { homeTeam: string; awayTeam: string; homeScore: number; awayScore: number };
@@ -69,30 +69,39 @@ export function isOverdue(commence: Date, now: Date): boolean {
   return now.getTime() - commence.getTime() > OVERDUE_MS;
 }
 
-/** Grade every pending leg whose game is final, then close bets that are decided. */
+/**
+ * Grade every pending leg whose game is final (in any bet, so an accumulator that already
+ * lost still gets its other legs graded), then close bets that are decided. One bad leg or
+ * bet is logged and skipped; it never stops the rest.
+ */
 export async function settlePending(db: AnyDb, now: Date): Promise<{ settled: number }> {
+  for (const leg of await loadGradableLegs(db)) {
+    const e = leg.event;
+    try {
+      const result = settleLeg(leg, { homeTeam: e.homeTeam, awayTeam: e.awayTeam, homeScore: e.homeScore as number, awayScore: e.awayScore as number });
+      const closing = leg.market === "h2h" ? closingLine(await tippmixH2hSnapshots(db, e.id), e.commenceTime, leg.selection) : null;
+      await updateLegResult(db, leg.id, {
+        result,
+        closingOddsDecimal: closing?.odds ?? null,
+        closingFairProb: closing?.fairProb ?? null,
+        closingMinutesBefore: closing?.minutesBefore ?? null,
+        clv: closing ? clv(leg.oddsDecimal, closing.fairProb) : null,
+      });
+    } catch (err) {
+      console.error(`cannot grade leg ${leg.id}`, err);
+    }
+  }
+
   let settled = 0;
   for (const bet of await loadPendingBets(db)) {
-    const results: { result: BetStatus; odds: number }[] = [];
-    for (const leg of bet.legs) {
-      let result: BetStatus = leg.result;
-      const e = leg.event;
-      if (result === "pending" && e.completed && e.homeScore !== null && e.awayScore !== null) {
-        result = settleLeg(leg, { homeTeam: e.homeTeam, awayTeam: e.awayTeam, homeScore: e.homeScore, awayScore: e.awayScore });
-        const closing = leg.market === "h2h" ? closingLine(await tippmixH2hSnapshots(db, e.id), e.commenceTime, leg.selection) : null;
-        await updateLegResult(db, leg.id, {
-          result,
-          closingOddsDecimal: closing?.odds ?? null,
-          closingFairProb: closing?.fairProb ?? null,
-          clv: closing ? clv(leg.oddsDecimal, closing.fairProb) : null,
-        });
+    try {
+      const outcome = settleBet(bet.legs.map((l) => ({ result: l.result, odds: l.oddsDecimal })), bet.stake);
+      if (outcome.status !== "pending") {
+        await updateBetResult(db, bet.id, { status: outcome.status, profit: outcome.profit, settledAt: now });
+        settled++;
       }
-      results.push({ result, odds: leg.oddsDecimal });
-    }
-    const outcome = settleBet(results, bet.stake);
-    if (outcome.status !== "pending") {
-      await updateBetResult(db, bet.id, { status: outcome.status, profit: outcome.profit, settledAt: now });
-      settled++;
+    } catch (err) {
+      console.error(`cannot settle bet ${bet.id}`, err);
     }
   }
   return { settled };

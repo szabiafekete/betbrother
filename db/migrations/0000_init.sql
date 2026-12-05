@@ -24,6 +24,7 @@ CREATE TABLE "bet_legs" (
 	"ev_at_bet" double precision,
 	"closing_odds_decimal" numeric(8, 3),
 	"closing_fair_prob" double precision,
+	"closing_minutes_before" integer,
 	"clv" double precision,
 	"result" "bet_status" DEFAULT 'pending' NOT NULL
 );
@@ -36,7 +37,7 @@ CREATE TABLE "bets" (
 	"strategy" "strategy" NOT NULL,
 	"note" text,
 	"status" "bet_status" DEFAULT 'pending' NOT NULL,
-	"profit" integer,
+	"profit" bigint,
 	"settled_at" timestamp with time zone
 );
 --> statement-breakpoint

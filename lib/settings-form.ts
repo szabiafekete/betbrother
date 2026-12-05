@@ -29,7 +29,7 @@ export function fromSettingsForm(form: Partial<SettingsForm>): Record<string, un
       out[key] = text;
       continue;
     }
-    const n = readNumber(text ?? "");
+    const n = readNumber(typeof text === "string" ? text : "");
     out[key] = PERCENT.includes(key) ? n / 100 : n;
   }
   return out;

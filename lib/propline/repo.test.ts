@@ -32,6 +32,19 @@ describe("DrizzleProplineRepo", () => {
     expect(await repo.callsSince(new Date("2026-12-05T20:10:00Z"))).toBe(1);
   });
 
+  it("does not count a call whose data failed to store as a success", async () => {
+    await success(t0);
+    await repo.logCall({ endpoint: "odds", calledAt: t1, httpStatus: 200, dailyUsed: 2, dailyRemaining: 998, error: "store failed: x" });
+    expect(await repo.lastSuccessAt("odds")).toEqual(t0);
+  });
+
+  it("finds the latest known remaining count, skipping failed calls", async () => {
+    await success(t0);
+    await repo.logCall({ endpoint: "scores", calledAt: t1, httpStatus: null, dailyUsed: null, dailyRemaining: null, error: "fetch failed" });
+    expect(await repo.lastRemainingSince(new Date("2026-12-05T00:00:00Z"))).toBe(999);
+    expect(await repo.lastRemainingSince(new Date("2026-12-05T20:10:00Z"))).toBeNull();
+  });
+
   it("round-trips decimal odds and points as numbers", async () => {
     await success(t0);
     await repo.saveOdds({ events: [ev], odds: [home, away, total] }, t0);

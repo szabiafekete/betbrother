@@ -6,6 +6,7 @@ const MARKETS: readonly Market[] = ["h2h", "spreads", "totals"];
 const MAX_LEGS = 20;
 const MIN_STAKE = 100;
 const MAX_STAKE = 10_000_000;
+const MAX_PAYOUT = 1_000_000_000;
 
 type Errors = Record<string, string>;
 
@@ -72,6 +73,11 @@ export function validateBet(input: unknown): { ok: true; value: NewBet } | { ok:
       });
     }
   });
+
+  const totalOdds = legs.reduce((acc, l) => acc * l.oddsDecimal, 1);
+  if (stake !== null && !errors.stake && stake * totalOdds > MAX_PAYOUT) {
+    errors.stake = "Ekkora kifizetést nem tudok nyilvántartani (legfeljebb 1 milliárd Ft).";
+  }
 
   if (Object.keys(errors).length || stake === null || !strategy) return { ok: false, errors };
   return { ok: true, value: { stake, strategy, note: note || null, legs } };

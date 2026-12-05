@@ -91,3 +91,15 @@ describe("sortForView", () => {
   it("orders the model view by best value, nulls last", () =>
     expect(sortForView(rows, "model").map((r) => r.event.id)).toEqual(["c", "d", "a", "b"]));
 });
+
+describe("buildSlate without any results", () => {
+  it("shows no value and no stake until the model has data", () => {
+    const g = ev("g9", "A", "B", "2026-12-06T00:40:00Z");
+    const [row] = buildSlate([g], [h2h("g9", "A", 1.95), h2h("g9", "B", 1.9)], { mu: 0, teams: {} }, settings, now);
+    expect(row.modelReady).toBe(false);
+    expect(row.home.ev).toBeNull();
+    expect(row.home.kellyStake).toBe(0);
+    expect(row.bestEv).toBeNull();
+    expect(row.tippmixMargin).not.toBeNull();
+  });
+});

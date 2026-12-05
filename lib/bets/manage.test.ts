@@ -3,7 +3,7 @@ import { eq } from "drizzle-orm";
 import type { AnyDb } from "@/db/client";
 import { betLegs, bets, events, modelPredictions } from "@/db/schema";
 import { testDb } from "@/test/pglite";
-import { deleteBet, listBets, manualSettle, modelCheckRows } from "./manage";
+import { deleteBet, listBets, manualSettle, modelCheckRows, settledProfit } from "./manage";
 import { insertBet } from "./repo";
 
 let db: AnyDb;
@@ -42,6 +42,47 @@ describe("manualSettle", () => {
     await manualSettle(db, id, status, now);
     const [row] = await db.select().from(bets).where(eq(bets.id, id));
     expect(row).toMatchObject({ status, profit, settledAt: now });
+  });
+});
+
+describe("manualSettle on settled bets", () => {
+  it("can reopen a settled bet", async () => {
+    const id = await insertBet(db, { stake: 1000, strategy: "value", note: null, legs: [leg] });
+    await manualSettle(db, id, "won", now);
+    await manualSettle(db, id, "pending", now);
+    const [row] = await db.select().from(bets).where(eq(bets.id, id));
+    expect(row).toMatchObject({ status: "pending", profit: null, settledAt: null });
+  });
+
+  it("pays a won accumulator without its pushed legs", async () => {
+    const id = await insertBet(db, {
+      stake: 1000, strategy: "manual", note: null,
+      legs: [leg, { ...leg, eventId: "g2", selection: "Denver Nuggets", oddsDecimal: 2 }],
+    });
+    await db.update(betLegs).set({ result: "push" }).where(eq(betLegs.eventId, "g2"));
+    await manualSettle(db, id, "won", now);
+    const [row] = await db.select().from(bets).where(eq(bets.id, id));
+    expect(row.profit).toBe(600);
+  });
+});
+
+describe("settledProfit", () => {
+  it("sums the profit of settled bets", async () => {
+    const a = await insertBet(db, { stake: 1000, strategy: "value", note: null, legs: [leg] });
+    const b = await insertBet(db, { stake: 500, strategy: "value", note: null, legs: [leg] });
+    await insertBet(db, { stake: 700, strategy: "value", note: null, legs: [leg] });
+    await manualSettle(db, a, "won", now);
+    await manualSettle(db, b, "lost", now);
+    expect(await settledProfit(db)).toBe(100);
+  });
+});
+
+describe("listBets closing age", () => {
+  it("exposes how long before tip-off the closing price was seen", async () => {
+    const id = await insertBet(db, { stake: 1000, strategy: "value", note: null, legs: [leg] });
+    await db.update(betLegs).set({ closingMinutesBefore: 35 }).where(eq(betLegs.betId, id));
+    const [b] = await listBets(db, now);
+    expect(b.legs[0].closingMinutesBefore).toBe(35);
   });
 });
 

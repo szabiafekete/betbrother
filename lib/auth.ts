@@ -47,3 +47,9 @@ export function isCronAuthorized(header: string | null, secret: string): boolean
   if (!secret || !header) return false;
   return checkPassword(header, `Bearer ${secret}`);
 }
+
+/** Only same-site paths: rejects "//host", "/\host" and absolute URLs. */
+export function safeNext(value: unknown): string {
+  const next = typeof value === "string" ? value : "";
+  return next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : "/";
+}

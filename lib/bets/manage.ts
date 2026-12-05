@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray, ne, sql } from "drizzle-orm";
 import type { AnyDb } from "@/db/client";
 import { betLegs, bets, events, modelPredictions, type BetStatus } from "@/db/schema";
 import { legLabel } from "./labels";
@@ -11,6 +11,7 @@ export type LegView = {
   odds: number;
   result: BetStatus;
   clv: number | null;
+  closingMinutesBefore: number | null;
   fairProbAtBet: number | null;
   commenceIso: string;
 };
@@ -46,6 +47,7 @@ export async function listBets(db: AnyDb, now: Date): Promise<BetView[]> {
         odds: leg.oddsDecimal,
         result: leg.result,
         clv: leg.clv,
+        closingMinutesBefore: leg.closingMinutesBefore,
         fairProbAtBet: leg.fairProbAtBet,
         commenceIso: event.commenceTime.toISOString(),
       })),
@@ -54,12 +56,34 @@ export async function listBets(db: AnyDb, now: Date): Promise<BetView[]> {
   return [...views.filter((v) => v.status === "pending"), ...views.filter((v) => v.status !== "pending")];
 }
 
-/** Settle by hand: won pays stake × total odds, push and void return the stake. */
-export async function manualSettle(db: AnyDb, id: number, status: Exclude<BetStatus, "pending">, now: Date): Promise<void> {
+/**
+ * Settle or reopen by hand. Won pays stake × the odds of every leg that did not push or void;
+ * push and void return the stake; pending reopens the bet.
+ */
+export async function manualSettle(db: AnyDb, id: number, status: BetStatus, now: Date): Promise<void> {
   const [bet] = await db.select().from(bets).where(eq(bets.id, id));
   if (!bet) return;
-  const profit = status === "won" ? Math.round(bet.stake * bet.totalOdds - bet.stake) : status === "lost" ? -bet.stake : 0;
+  if (status === "pending") {
+    await db.update(bets).set({ status, profit: null, settledAt: null }).where(eq(bets.id, id));
+    return;
+  }
+  let profit = 0;
+  if (status === "lost") profit = -bet.stake;
+  if (status === "won") {
+    const legs = await db.select().from(betLegs).where(eq(betLegs.betId, id));
+    const odds = legs.filter((l) => l.result !== "push" && l.result !== "void").reduce((acc, l) => acc * l.oddsDecimal, 1);
+    profit = Math.round(bet.stake * odds - bet.stake);
+  }
   await db.update(bets).set({ status, profit, settledAt: now }).where(eq(bets.id, id));
+}
+
+/** Total profit of settled bets (won, lost, push, void). */
+export async function settledProfit(db: AnyDb): Promise<number> {
+  const [row] = await db
+    .select({ total: sql<string | null>`sum(${bets.profit})` })
+    .from(bets)
+    .where(ne(bets.status, "pending"));
+  return Number(row?.total ?? 0);
 }
 
 export async function deleteBet(db: AnyDb, id: number): Promise<void> {

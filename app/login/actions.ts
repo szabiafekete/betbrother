@@ -2,15 +2,9 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { checkPassword, createSession, SESSION_COOKIE, SESSION_DAYS } from "@/lib/auth";
+import { checkPassword, createSession, safeNext, SESSION_COOKIE, SESSION_DAYS } from "@/lib/auth";
 
 export type LoginState = { error: string | null };
-
-/** Only same-site paths, never "//host" or absolute URLs. */
-function safeNext(value: FormDataEntryValue | null): string {
-  const next = typeof value === "string" ? value : "";
-  return next.startsWith("/") && !next.startsWith("//") ? next : "/";
-}
 
 export async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
   const expected = process.env.APP_PASSWORD ?? "";

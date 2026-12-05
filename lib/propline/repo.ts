@@ -1,4 +1,4 @@
-import { and, asc, between, count, desc, eq, gte, inArray, lte, sql } from "drizzle-orm";
+import { and, asc, between, count, desc, eq, gte, inArray, isNotNull, isNull, lte, sql } from "drizzle-orm";
 import type { AnyDb } from "@/db/client";
 import { apiCalls, events, fetchLocks, oddsSnapshots } from "@/db/schema";
 import { changedRows, oddsKey } from "./normalize";
@@ -40,10 +40,20 @@ export class DrizzleProplineRepo implements ProplineRepo {
     const [row] = await this.db
       .select({ calledAt: apiCalls.calledAt })
       .from(apiCalls)
-      .where(and(eq(apiCalls.endpoint, endpoint), between(apiCalls.httpStatus, 200, 299)))
+      .where(and(eq(apiCalls.endpoint, endpoint), between(apiCalls.httpStatus, 200, 299), isNull(apiCalls.error)))
       .orderBy(desc(apiCalls.calledAt))
       .limit(1);
     return row?.calledAt ?? null;
+  }
+
+  async lastRemainingSince(since: Date): Promise<number | null> {
+    const [row] = await this.db
+      .select({ remaining: apiCalls.dailyRemaining })
+      .from(apiCalls)
+      .where(and(gte(apiCalls.calledAt, since), isNotNull(apiCalls.dailyRemaining)))
+      .orderBy(desc(apiCalls.calledAt), desc(apiCalls.id))
+      .limit(1);
+    return row?.remaining ?? null;
   }
 
   async callsSince(since: Date): Promise<number> {

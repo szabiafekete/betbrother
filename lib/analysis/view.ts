@@ -16,6 +16,7 @@ export type GameView = {
   expectedTotal: number;
   lowData: boolean;
   bestEv: number | null;
+  modelReady: boolean;
   /** Home first, as Tippmix lists games. */
   sides: [SideView, SideView];
 };
@@ -39,6 +40,7 @@ export function toSlateView(rows: MatchRow[], events: EventRow[], logged: Set<st
       expectedTotal: r.prediction.expectedTotal,
       lowData: r.prediction.lowData,
       bestEv: r.bestEv,
+      modelReady: r.modelReady,
       sides: [side(r.home), side(r.away)],
     };
   });

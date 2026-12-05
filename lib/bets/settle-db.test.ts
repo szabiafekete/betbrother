@@ -14,6 +14,7 @@ beforeEach(async () => {
   await db.insert(events).values([
     { id: "done", homeTeam: "Detroit Pistons", awayTeam: "Boston Celtics", commenceTime: new Date("2026-12-06T00:40:00Z"), completed: true, homeScore: 110, awayScore: 100 },
     { id: "open", homeTeam: "Utah Jazz", awayTeam: "Milwaukee Bucks", commenceTime: new Date("2026-12-06T22:00:00Z") },
+    { id: "done2", homeTeam: "Denver Nuggets", awayTeam: "Sacramento Kings", commenceTime: new Date("2026-12-06T02:00:00Z"), completed: true, homeScore: 120, awayScore: 101 },
   ]);
   const seen = new Date("2026-12-06T00:20:00Z");
   await db.insert(oddsSnapshots).values([
@@ -36,6 +37,7 @@ describe("settlePending", () => {
     expect(leg.closingOddsDecimal).toBe(2.4);
     expect(leg.closingFairProb).toBeCloseTo((1 / 2.4) / (1 / 2.4 + 1 / 1.5), 10);
     expect(leg.clv).toBeCloseTo(2.5 * leg.closingFairProb! - 1, 10);
+    expect(leg.closingMinutesBefore).toBe(20);
   });
 
   it("leaves a bet on an unfinished game pending", async () => {
@@ -58,6 +60,38 @@ describe("settlePending", () => {
     expect(bet).toMatchObject({ status: "lost", profit: -2000 });
     const [leg] = await db.select().from(betLegs).where(eq(betLegs.betId, id));
     expect(leg.clv).toBeNull();
+  });
+
+  it("keeps settling other bets when one leg cannot be graded", async () => {
+    const bad = await insertBet(db, {
+      stake: 1000, strategy: "manual", note: null,
+      legs: [{ eventId: "done", market: "h2h", selection: "Miami Heat", point: null, oddsDecimal: 2, fairProbAtBet: null, evAtBet: null }],
+    });
+    const good = await insertBet(db, {
+      stake: 1000, strategy: "value", note: null,
+      legs: [{ eventId: "done2", market: "h2h", selection: "Denver Nuggets", point: null, oddsDecimal: 1.5, fairProbAtBet: 0.7, evAtBet: 0.05 }],
+    });
+    expect(await settlePending(db, now)).toEqual({ settled: 1 });
+    const rows = await db.select().from(bets);
+    expect(rows.find((b) => b.id === good)?.status).toBe("won");
+    expect(rows.find((b) => b.id === bad)?.status).toBe("pending");
+  });
+
+  it("grades the other legs of an accumulator that already lost", async () => {
+    const id = await insertBet(db, {
+      stake: 1000, strategy: "manual", note: null,
+      legs: [
+        { eventId: "done", market: "h2h", selection: "Boston Celtics", point: null, oddsDecimal: 1.4, fairProbAtBet: null, evAtBet: null },
+        { eventId: "open", market: "h2h", selection: "Utah Jazz", point: null, oddsDecimal: 1.6, fairProbAtBet: null, evAtBet: null },
+      ],
+    });
+    await settlePending(db, now);
+    await db.update(events).set({ completed: true, homeScore: 100, awayScore: 90 }).where(eq(events.id, "open"));
+    await settlePending(db, now);
+    const legs = await db.select().from(betLegs).where(eq(betLegs.betId, id));
+    expect(legs.find((l) => l.eventId === "open")?.result).toBe("won");
+    const [bet] = await db.select().from(bets).where(eq(bets.id, id));
+    expect(bet.status).toBe("lost");
   });
 
   it("stores total odds of an accumulator", async () => {

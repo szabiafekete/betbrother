@@ -27,3 +27,10 @@ describe("settings form", () => {
     expect(r.ok).toBe(false);
   });
 });
+
+describe("fromSettingsForm with unexpected input", () => {
+  it("does not throw on non-string values", () => {
+    const r = validateSettings(fromSettingsForm({ ...toSettingsForm(DEFAULT_SETTINGS), bankroll: 5 as unknown as string }));
+    expect(r.ok).toBe(false);
+  });
+});

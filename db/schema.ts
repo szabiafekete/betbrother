@@ -1,4 +1,5 @@
 import {
+  bigint,
   boolean,
   doublePrecision,
   index,
@@ -72,7 +73,7 @@ export const bets = pgTable("bets", {
   strategy: strategyEnum("strategy").notNull(),
   note: text("note"),
   status: betStatusEnum("status").notNull().default("pending"),
-  profit: integer("profit"),
+  profit: bigint("profit", { mode: "number" }),
   settledAt: tstz("settled_at"),
 });
 
@@ -88,6 +89,8 @@ export const betLegs = pgTable("bet_legs", {
   evAtBet: doublePrecision("ev_at_bet"),
   closingOddsDecimal: odds("closing_odds_decimal"),
   closingFairProb: doublePrecision("closing_fair_prob"),
+  /** How long before tip-off the closing price was last seen. */
+  closingMinutesBefore: integer("closing_minutes_before"),
   clv: doublePrecision("clv"),
   result: betStatusEnum("result").notNull().default("pending"),
 }, (t) => [index("bet_legs_bet_id_idx").on(t.betId), index("bet_legs_event_id_idx").on(t.eventId)]);

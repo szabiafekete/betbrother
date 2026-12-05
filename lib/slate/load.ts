@@ -3,12 +3,13 @@ import { connection } from "next/server";
 import { getDb } from "@/db/client";
 import { buildSlate } from "@/lib/analysis/slate";
 import { toSlateView, type GameView } from "@/lib/analysis/view";
+import { settledProfit } from "@/lib/bets/manage";
 import { settlePending } from "@/lib/bets/settle";
 import { fitRatings } from "@/lib/model/ratings";
 import { getOdds, getScores } from "@/lib/propline";
 import type { Notice } from "@/lib/propline/service";
 import type { OddsRow } from "@/lib/propline/types";
-import { getSettings, type Settings } from "@/lib/settings";
+import { getSettings, withCurrentBankroll, type Settings } from "@/lib/settings";
 import { loadEventsSince, loggedKeys, savePredictions, tippmixHistory, type PricePoint } from "./store";
 
 const HISTORY_DAYS = 120;
@@ -26,7 +27,7 @@ export async function loadSlate(): Promise<SlateData> {
   await connection();
   const db = await getDb();
   const now = new Date();
-  const settings = await getSettings(db);
+  const saved = await getSettings(db);
 
   let odds: OddsRow[] = [];
   let fetchedAt: Date | null = null;
@@ -48,6 +49,7 @@ export async function loadSlate(): Promise<SlateData> {
     console.error("scores or settlement failed", err);
   }
 
+  const settings = withCurrentBankroll(saved, await settledProfit(db));
   const events = await loadEventsSince(db, new Date(now.getTime() - HISTORY_DAYS * 86_400_000));
   const ratings = fitRatings(events, { homePoints: settings.homePoints, shrink: settings.ratingShrink });
   const rows = buildSlate(events, odds, ratings, settings, now);

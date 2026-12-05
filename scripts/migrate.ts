@@ -1,9 +1,9 @@
 /** `npm run db:migrate`; also runs before every Vercel build (`vercel-build`). */
-import { runMigrations } from "@/db/migrate";
+import { runMigrations, shouldMigrate } from "@/db/migrate";
 
 const url = process.env.DATABASE_URL;
-if (!url) {
-  console.log("DATABASE_URL is not set; skipping migrations.");
+if (!url || !shouldMigrate(process.env)) {
+  console.log("Skipping migrations (no DATABASE_URL, or a preview build).");
 } else {
   runMigrations(url).then(
     () => console.log("Database is up to date."),

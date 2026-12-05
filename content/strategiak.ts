@@ -73,7 +73,7 @@ export const STRATEGIES: StrategyEntry[] = [
     params: [
       { name: "Kelly-hányad", default: "0,25", suggestion: "0,1 és 0,25 között. Kezdetben 0,1, ha a modell még kevés meccsen bizonyított." },
       { name: "Tétplafon", default: "a bankroll 2%-a", suggestion: "Egyetlen fogadás se legyen ennél nagyobb, akármekkora a value." },
-      { name: "Bankroll", default: "100 000 Ft", suggestion: "A fogadásra szánt teljes összeg. Ha nő vagy fogy, írd át, és a tétek követik." },
+      { name: "Kezdő bankroll", default: "100 000 Ft", suggestion: "A fogadásra szánt összeg induláskor. A tétek a mostani bankrollból számolnak: kezdő összeg + az eddigi lezárt fogadások profitja. Csak akkor írd át, ha pénzt teszel hozzá vagy veszel ki." },
     ],
   },
   {

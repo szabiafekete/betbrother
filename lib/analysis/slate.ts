@@ -29,6 +29,8 @@ export type MatchRow = {
   home: Side;
   away: Side;
   bestEv: number | null;
+  /** False until at least one finished game exists; value and stakes stay empty. */
+  modelReady: boolean;
 };
 
 export type View = "tippmix" | "model";
@@ -46,8 +48,9 @@ function side(
   modelProb: number,
   flags: Flag[],
   s: Settings,
+  modelReady: boolean,
 ): Side {
-  const ev = price === null ? null : expectedValue(modelProb, price);
+  const ev = price === null || !modelReady ? null : expectedValue(modelProb, price);
   const allFlags: Flag[] = ev !== null && ev >= s.evThreshold ? ["value", ...flags] : flags;
   return {
     team,
@@ -57,7 +60,7 @@ function side(
     modelProb,
     modelFairOdds: 1 / modelProb,
     ev,
-    kellyStake: price === null ? 0 : kellyStake(modelProb, price, s.bankroll, s.kellyFraction, s.maxStakePct),
+    kellyStake: price === null || !modelReady ? 0 : kellyStake(modelProb, price, s.bankroll, s.kellyFraction, s.maxStakePct),
     flatStake: flatStake(s.bankroll, s.flatStakePct),
     flags: allFlags,
   };
@@ -71,6 +74,7 @@ function side(
 export function buildSlate(events: EventRow[], odds: OddsRow[], ratings: Ratings, s: Settings, now: Date): MatchRow[] {
   const from = now.getTime();
   const to = from + WINDOW_MS;
+  const modelReady = Object.keys(ratings.teams).length > 0;
   return events
     .filter((e) => !e.completed && e.commenceTime.getTime() > from && e.commenceTime.getTime() <= to)
     .map((event) => {
@@ -84,8 +88,8 @@ export function buildSlate(events: EventRow[], odds: OddsRow[], ratings: Ratings
         ...(isBackToBack(team, event.commenceTime, events) ? (["b2b"] as const) : []),
         ...(prediction.lowData ? (["low-data"] as const) : []),
       ];
-      const home = side(event.homeTeam, homePrice, fair[0], prediction.homeWinProb, flagsFor(event.homeTeam), s);
-      const away = side(event.awayTeam, awayPrice, fair[1], 1 - prediction.homeWinProb, flagsFor(event.awayTeam), s);
+      const home = side(event.homeTeam, homePrice, fair[0], prediction.homeWinProb, flagsFor(event.homeTeam), s, modelReady);
+      const away = side(event.awayTeam, awayPrice, fair[1], 1 - prediction.homeWinProb, flagsFor(event.awayTeam), s, modelReady);
       const evs = [home.ev, away.ev].filter((v): v is number => v !== null);
 
       return {
@@ -96,6 +100,7 @@ export function buildSlate(events: EventRow[], odds: OddsRow[], ratings: Ratings
         home,
         away,
         bestEv: evs.length ? Math.max(...evs) : null,
+        modelReady,
       };
     });
 }

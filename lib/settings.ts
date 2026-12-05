@@ -98,3 +98,8 @@ export async function saveSettings(db: AnyDb, s: Settings): Promise<void> {
     .values({ id: 1, ...s })
     .onConflictDoUpdate({ target: settingsTable.id, set: s });
 }
+
+/** Stakes use the current bankroll: the starting amount plus profit from settled bets. */
+export function withCurrentBankroll(s: Settings, settledProfit: number): Settings {
+  return { ...s, bankroll: Math.max(0, s.bankroll + settledProfit) };
+}

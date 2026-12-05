@@ -1,5 +1,5 @@
 {
-  "id": "0b75eecb-0aab-4bf8-bf8f-21dfd1bbb194",
+  "id": "ad868500-a384-4d42-87ea-148049171124",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -153,6 +153,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "closing_minutes_before": {
+          "name": "closing_minutes_before",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
         "clv": {
           "name": "clv",
           "type": "double precision",
@@ -286,7 +292,7 @@
         },
         "profit": {
           "name": "profit",
-          "type": "integer",
+          "type": "bigint",
           "primaryKey": false,
           "notNull": false
         },
