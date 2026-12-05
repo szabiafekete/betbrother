@@ -1,0 +1,148 @@
+.page {
+  max-inline-size: 52rem;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 850;
+  font-variation-settings: var(--wdth-condensed);
+  text-transform: uppercase;
+  margin-block-end: var(--s-5);
+}
+
+.form {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.group {
+  border: 0;
+  border-block-start: 2px solid var(--ink);
+  margin: 0;
+  padding: var(--s-4) 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--s-5) var(--s-6);
+}
+
+.group legend {
+  float: left;
+  inline-size: 100%;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variation-settings: var(--wdth-semi);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  margin-block-end: var(--s-2);
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: grid;
+  gap: var(--s-1);
+  align-content: start;
+}
+
+.field label {
+  font-weight: 650;
+}
+
+.inputWrap {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.field input,
+.field select {
+  min-block-size: 2.75rem;
+  inline-size: 9rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--stock-raised);
+  padding: 0 var(--s-3);
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variation-settings: var(--wdth-semi);
+  font-variant-numeric: tabular-nums;
+}
+
+.field select {
+  font-size: 1rem;
+  inline-size: 12rem;
+}
+
+.field input[aria-invalid="true"] {
+  border: 2px dashed var(--ink);
+}
+
+.unit {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.help {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  max-inline-size: 40ch;
+}
+
+.error {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  padding-block-start: var(--s-4);
+  border-block-start: 1px solid var(--rule);
+}
+
+.save {
+  min-block-size: 2.75rem;
+  padding: 0 var(--s-6);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--stock);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reset {
+  min-block-size: 2.75rem;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save:disabled,
+.reset:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.message {
+  margin: 0;
+  font-weight: 600;
+  flex-basis: 100%;
+}
+
+.message:empty {
+  display: none;
+}
+
+@media (max-width: 52rem) {
+  .title {
+    font-size: 1.625rem;
+  }
+}

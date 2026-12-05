@@ -90,3 +90,11 @@ export async function getSettings(db: AnyDb): Promise<Settings> {
     ratingShrink: row.ratingShrink,
   };
 }
+
+/** Upsert the single settings row. */
+export async function saveSettings(db: AnyDb, s: Settings): Promise<void> {
+  await db
+    .insert(settingsTable)
+    .values({ id: 1, ...s })
+    .onConflictDoUpdate({ target: settingsTable.id, set: s });
+}
