@@ -339,7 +339,7 @@ function ModelCells({ side, ready, evThreshold }: { side: SideView; ready: boole
         ) : ev >= evThreshold ? (
           <Badge className="bg-emerald-700 text-white tabular-nums dark:bg-emerald-400 dark:text-emerald-950">{formatPct(ev)}</Badge>
         ) : (
-          <span className={ev > 0 ? "text-emerald-700 dark:text-emerald-400" : "text-muted-foreground"}>{formatPct(ev)}</span>
+          <span className={ev > 0 ? undefined : "text-muted-foreground"}>{formatPct(ev)}</span>
         )}
       </TableCell>
       <TableCell className="hidden text-right tabular-nums md:table-cell">{side.kellyStake > 0 ? formatHuf(side.kellyStake) : "–"}</TableCell>

@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T23:19:14+00:00",
+  "title": "Design System: BetBrother",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Ink Black",
+        "canonical": "oklch(0.205 0 0)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "primary-foreground": {
+        "role": "neutral",
+        "displayName": "Paper on Ink",
+        "canonical": "oklch(0.985 0 0)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(0.145 0 0)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Paper White (card)",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "oklch(0.97 0 0)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Pencil Grey",
+        "canonical": "oklch(0.556 0 0)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(0.922 0 0)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "ring": {
+        "role": "neutral",
+        "displayName": "Focus Grey",
+        "canonical": "oklch(0.708 0 0)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "sidebar": {
+        "role": "neutral",
+        "displayName": "Sidebar Paper",
+        "canonical": "oklch(0.985 0 0)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "destructive": {
+        "role": "error",
+        "displayName": "Destructive Red",
+        "canonical": "oklch(0.577 0.245 27.325)",
+        "tonalRamp": [
+          "oklch(25.8% 0.092 26.042)",
+          "oklch(39.6% 0.141 25.723)",
+          "oklch(50.5% 0.213 27.518)",
+          "oklch(57.7% 0.245 27.325)",
+          "oklch(70.4% 0.191 22.216)",
+          "oklch(80.8% 0.114 19.571)",
+          "oklch(88.5% 0.062 18.334)",
+          "oklch(97.1% 0.013 17.38)"
+        ]
+      },
+      "dark-background": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "oklch(0.145 0 0)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "dark-card": {
+        "role": "neutral",
+        "displayName": "Raised Night",
+        "canonical": "oklch(0.205 0 0)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "dark-primary": {
+        "role": "primary",
+        "displayName": "Pale Ink",
+        "canonical": "oklch(0.922 0 0)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "dark-primary-foreground": {
+        "role": "neutral",
+        "displayName": "Ink on Pale Ink",
+        "canonical": "oklch(0.205 0 0)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Night Mist",
+        "canonical": "oklch(0.269 0 0)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "dark-muted-foreground": {
+        "role": "neutral",
+        "displayName": "Night Pencil",
+        "canonical": "oklch(0.708 0 0)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "dark-border": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "canonical": "oklch(1 0 0 / 10%)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "dark-input": {
+        "role": "neutral",
+        "displayName": "Night Input Stroke",
+        "canonical": "oklch(1 0 0 / 15%)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "dark-destructive": {
+        "role": "error",
+        "displayName": "Night Destructive Red",
+        "canonical": "oklch(0.704 0.191 22.216)",
+        "tonalRamp": [
+          "oklch(25.8% 0.092 26.042)",
+          "oklch(39.6% 0.141 25.723)",
+          "oklch(50.5% 0.213 27.518)",
+          "oklch(57.7% 0.245 27.325)",
+          "oklch(70.4% 0.191 22.216)",
+          "oklch(80.8% 0.114 19.571)",
+          "oklch(88.5% 0.062 18.334)",
+          "oklch(97.1% 0.013 17.38)"
+        ]
+      },
+      "value-green": {
+        "role": "secondary",
+        "displayName": "Value Green",
+        "canonical": "oklch(50.8% 0.118 165.612)",
+        "tonalRamp": [
+          "oklch(26.2% 0.051 172.552)",
+          "oklch(37.8% 0.077 168.94)",
+          "oklch(50.8% 0.118 165.612)",
+          "oklch(59.6% 0.145 163.225)",
+          "oklch(76.5% 0.177 163.223)",
+          "oklch(84.5% 0.143 164.978)",
+          "oklch(90.5% 0.093 164.15)",
+          "oklch(97.9% 0.021 166.113)"
+        ]
+      },
+      "on-value-green": {
+        "role": "neutral",
+        "displayName": "White on Value Green",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(14.5% 0 0)",
+          "oklch(20.5% 0 0)",
+          "oklch(26.9% 0 0)",
+          "oklch(37.1% 0 0)",
+          "oklch(55.6% 0 0)",
+          "oklch(70.8% 0 0)",
+          "oklch(92.2% 0 0)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "value-green-dark": {
+        "role": "secondary",
+        "displayName": "Bright Value Green",
+        "canonical": "oklch(76.5% 0.177 163.223)",
+        "tonalRamp": [
+          "oklch(26.2% 0.051 172.552)",
+          "oklch(37.8% 0.077 168.94)",
+          "oklch(50.8% 0.118 165.612)",
+          "oklch(59.6% 0.145 163.225)",
+          "oklch(76.5% 0.177 163.223)",
+          "oklch(84.5% 0.143 164.978)",
+          "oklch(90.5% 0.093 164.15)",
+          "oklch(97.9% 0.021 166.113)"
+        ]
+      },
+      "on-value-green-dark": {
+        "role": "secondary",
+        "displayName": "Deep Value Green",
+        "canonical": "oklch(26.2% 0.051 172.552)",
+        "tonalRamp": [
+          "oklch(26.2% 0.051 172.552)",
+          "oklch(37.8% 0.077 168.94)",
+          "oklch(50.8% 0.118 165.612)",
+          "oklch(59.6% 0.145 163.225)",
+          "oklch(76.5% 0.177 163.223)",
+          "oklch(84.5% 0.143 164.978)",
+          "oklch(90.5% 0.093 164.15)",
+          "oklch(97.9% 0.021 166.113)"
+        ]
+      },
+      "b2b-amber": {
+        "role": "tertiary",
+        "displayName": "Back-to-Back Amber",
+        "canonical": "oklch(82.8% 0.189 84.429)",
+        "tonalRamp": [
+          "oklch(27.9% 0.077 45.635)",
+          "oklch(41.4% 0.112 45.904)",
+          "oklch(55.5% 0.163 48.998)",
+          "oklch(66.6% 0.179 58.318)",
+          "oklch(82.8% 0.189 84.429)",
+          "oklch(87.9% 0.169 91.605)",
+          "oklch(92.4% 0.12 95.746)",
+          "oklch(98.7% 0.022 95.277)"
+        ]
+      },
+      "on-b2b-amber": {
+        "role": "tertiary",
+        "displayName": "Deep Amber",
+        "canonical": "oklch(27.9% 0.077 45.635)",
+        "tonalRamp": [
+          "oklch(27.9% 0.077 45.635)",
+          "oklch(41.4% 0.112 45.904)",
+          "oklch(55.5% 0.163 48.998)",
+          "oklch(66.6% 0.179 58.318)",
+          "oklch(82.8% 0.189 84.429)",
+          "oklch(87.9% 0.169 91.605)",
+          "oklch(92.4% 0.12 95.746)",
+          "oklch(98.7% 0.022 95.277)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The big number in each summary card; 1.5rem, rising to 1.875rem in cards at least 250px wide. Tabular."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Header page title, card titles, accordion triggers, sidebar wordmark (600)."
+      },
+      "heading-small": {
+        "displayName": "Heading Small",
+        "purpose": "Table column heads, night headings above tables (Pencil Grey), field labels, button text."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Table cells, descriptions, alerts, sheets. Prose caps at 65ch. Inputs are 16px on phones."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Tippmix odds and typed odds; tabular, semibold, right-aligned."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Badges and small secondary lines."
+      },
+      "mono-time": {
+        "displayName": "Mono Time",
+        "purpose": "Kick-off times in Geist Mono (0.75rem on phones)."
+      },
+      "mono-form": {
+        "displayName": "Mono Form",
+        "purpose": "Last five point margins under each team, signed with a real minus; wins in Ink, the rest in Pencil Grey."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-lift",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "purpose": "Inset content panel from 768px (stock dashboard-01)."
+      },
+      {
+        "name": "card-whisper",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "Summary cards, light mode only, with a primary/5 to card gradient."
+      },
+      {
+        "name": "floating-action",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Floating Szelvény button and the slip sheet."
+      },
+      {
+        "name": "menu-lift",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "Dropdown menus, with a 10% foreground ring."
+      },
+      {
+        "name": "tooltip-lift",
+        "value": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+        "purpose": "Chart tooltips."
+      },
+      {
+        "name": "card-ring",
+        "value": "0 0 0 1px color-mix(in oklch, var(--foreground) 10%, transparent)",
+        "purpose": "The 1px foreground/10 ring that outlines every card instead of a shadow."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent)",
+        "purpose": "Keyboard focus on buttons, inputs, badges; border also shifts to ring."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-transition",
+        "value": "all 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Stock button and badge colour transitions; buttons nudge down 1px when pressed."
+      },
+      {
+        "name": "sheet",
+        "value": "200ms ease-in-out; fade plus slide 2.5rem from the opening edge",
+        "purpose": "Slip sheet (bottom on phones, right on desktop) and the mobile sidebar."
+      },
+      {
+        "name": "menu",
+        "value": "100ms; fade plus zoom from 95%",
+        "purpose": "Dropdown menus."
+      },
+      {
+        "name": "chevron-rotate",
+        "value": "transform 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Row-expand chevron turns 180deg."
+      },
+      {
+        "name": "refresh-spin",
+        "value": "spin 1s linear infinite; none under prefers-reduced-motion",
+        "purpose": "Refresh icon while odds load."
+      },
+      {
+        "name": "charts",
+        "value": "none",
+        "purpose": "Chart animation is off (isAnimationActive={false})."
+      },
+      {
+        "name": "theme-switch",
+        "value": "none",
+        "purpose": "next-themes disableTransitionOnChange."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md (mobile hook)",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      },
+      {
+        "name": "@5xl/main (container)",
+        "value": "64rem"
+      },
+      {
+        "name": "@[250px]/card (container)",
+        "value": "250px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid ink button for the one committing action on a surface (Fogadás rögzítése, Belépés, Mentés).",
+      "html": "<button class=\"ds-btn-primary\">Fogadás rögzítése</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 10px; border: 1px solid transparent; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); background: var(--primary); color: var(--primary-foreground); } .ds-btn-primary:hover { background: color-mix(in oklch, var(--primary) 80%, transparent); } .ds-btn-primary:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Hairline secondary action, small size; Frissítés in the slate controls row.",
+      "html": "<button class=\"ds-btn-outline\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/></svg>Frissítés</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 10px; border: 1px solid transparent; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); height: 28px; font-size: 0.8rem; gap: 4px; border-color: var(--border); background: var(--background); color: var(--foreground); } .ds-btn-outline:hover { background: var(--muted); } .ds-btn-outline:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); } .ds-btn-outline:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Add-to-Slip Toggle",
+      "kind": "button",
+      "refersTo": "button-slip-add",
+      "description": "32px outline square with a plus; turns solid ink with a check once the side is on the slip (aria-pressed).",
+      "html": "<div class=\"ds-slipadd-row\"><button class=\"ds-slipadd\" aria-pressed=\"false\" aria-label=\"Detroit Pistons szelvényre\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg></button><button class=\"ds-slipadd\" aria-pressed=\"true\" aria-label=\"Boston Celtics levétele a szelvényről\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg></button></div>",
+      "css": ".ds-slipadd-row { display: flex; gap: 8px; } .ds-slipadd { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 10px; border: 1px solid transparent; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); width: 32px; padding: 0; border-color: var(--border); background: var(--background); color: var(--foreground); } .ds-slipadd:hover { background: var(--muted); } .ds-slipadd[aria-pressed=\"true\"] { background: var(--primary); color: var(--primary-foreground); border-color: transparent; } .ds-slipadd:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); } .ds-slipadd:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Odds Input",
+      "kind": "input",
+      "refersTo": "input-odds",
+      "description": "Stock input, right-aligned semibold tabular odds with a decimal comma; destructive ring when aria-invalid.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-odds\">Szorzó</label><input id=\"ds-odds\" class=\"ds-input ds-input-odds\" inputmode=\"decimal\" value=\"1,85\"><input class=\"ds-input ds-input-odds\" inputmode=\"decimal\" value=\"185\" aria-invalid=\"true\" aria-label=\"Hibás szorzó\"><p class=\"ds-error\">Európai szorzót adj meg, például 1,85.</p></div>",
+      "css": ".ds-field { display: grid; gap: 6px; font-family: Geist, ui-sans-serif, system-ui, sans-serif; } .ds-label { font-size: 14px; font-weight: 500; color: var(--foreground); } .ds-input { height: 32px; width: 100%; border-radius: 10px; border: 1px solid var(--input); background: transparent; padding: 4px 10px; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; color: var(--foreground); transition: color 150ms, border-color 150ms, box-shadow 150ms; } .ds-input:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); } .ds-input-odds { width: 5.5rem; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-input[aria-invalid=\"true\"] { border-color: var(--destructive); box-shadow: 0 0 0 3px color-mix(in oklch, var(--destructive) 20%, transparent); } .ds-error { margin: 0; font-size: 14px; color: var(--destructive); }"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "sidebar",
+      "description": "dashboard-01 inset sidebar: BB monogram and wordmark, five pages with Lucide icons, Mist fill on the active item.",
+      "html": "<nav class=\"ds-sidebar\" aria-label=\"Fő navigáció\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-mono\">BB</span><span>BetBrother</span></a><a class=\"ds-nav-item\" href=\"#\" aria-current=\"page\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M8 13h.01\"/><path d=\"M12 13h.01\"/><path d=\"M16 13h.01\"/><path d=\"M8 17h.01\"/><path d=\"M12 17h.01\"/><path d=\"M16 17h.01\"/></svg><span>Mai meccsek</span></a><a class=\"ds-nav-item\" href=\"#\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/><path d=\"M13 5v2\"/><path d=\"M13 17v2\"/><path d=\"M13 11v2\"/></svg><span>Fogadásaim</span></a><a class=\"ds-nav-item\" href=\"#\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/></svg><span>Statisztika</span></a></nav>",
+      "css": ".ds-sidebar { display: flex; flex-direction: column; gap: 4px; width: 16rem; padding: 8px; background: var(--sidebar); color: var(--sidebar-foreground); font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; } .ds-brand { display: flex; align-items: center; gap: 8px; padding: 6px; margin-bottom: 8px; font-size: 16px; font-weight: 600; color: inherit; text-decoration: none; } .ds-mono { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 8px; background: var(--primary); color: var(--primary-foreground); font-size: 12px; font-weight: 700; } .ds-nav-item { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: 8px; color: inherit; text-decoration: none; transition: background 150ms; } .ds-nav-item:hover { background: var(--sidebar-accent); color: var(--sidebar-accent-foreground); } .ds-nav-item[aria-current=\"page\"] { background: var(--sidebar-accent); font-weight: 500; } .ds-nav-item:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--sidebar-ring); }"
+    },
+    {
+      "name": "State Badges",
+      "kind": "chip",
+      "refersTo": "badge-value",
+      "description": "20px pills carrying all state colour: value, B2B, logged, won, lost, low data.",
+      "html": "<div class=\"ds-badges\"><span class=\"ds-badge ds-badge-value\">25,8%</span><span class=\"ds-badge ds-badge-b2b\" tabindex=\"0\">B2B</span><span class=\"ds-badge ds-badge-secondary\">Rögzítve</span><span class=\"ds-badge ds-badge-won\">Nyert</span><span class=\"ds-badge ds-badge-lost\">Vesztett</span><span class=\"ds-badge ds-badge-outline\">kevés adat</span></div>",
+      "css": ".ds-badges { display: flex; flex-wrap: wrap; gap: 6px; } .ds-badge { display: inline-flex; align-items: center; height: 20px; padding: 2px 8px; border-radius: 26px; border: 1px solid transparent; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 12px; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; transition: all 150ms; } .ds-badge:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); } .ds-badge-value { background: oklch(50.8% 0.118 165.612); color: #fff; } :host-context(.dark) .ds-badge-value { background: oklch(76.5% 0.177 163.223); color: oklch(26.2% 0.051 172.552); } .ds-badge-b2b { background: oklch(82.8% 0.189 84.429); color: oklch(27.9% 0.077 45.635); } .ds-badge-secondary { background: var(--secondary); color: var(--secondary-foreground); } .ds-badge-won { background: var(--primary); color: var(--primary-foreground); } .ds-badge-lost { border-color: color-mix(in oklch, var(--destructive) 40%, transparent); color: var(--destructive); } .ds-badge-outline { border-color: var(--border); color: var(--foreground); }"
+    },
+    {
+      "name": "Summary Card",
+      "kind": "card",
+      "refersTo": "card-summary",
+      "description": "dashboard-01 section card: grey metric label, tabular display number, muted Lucide icon, footer note.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-head\"><div class=\"ds-card-label\">Value tippek</div><div class=\"ds-card-value\">4</div><span class=\"ds-card-icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/></svg></span></div><div class=\"ds-card-foot\">legalább 3,0% value</div></div>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 16px; width: 260px; padding-top: 24px; border-radius: 14px; overflow: hidden; background: linear-gradient(to top, color-mix(in oklch, var(--primary) 5%, var(--card)), var(--card)); color: var(--card-foreground); box-shadow: 0 0 0 1px color-mix(in oklch, var(--foreground) 10%, transparent), 0 1px 2px 0 rgb(0 0 0 / 0.05); font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; } .ds-card-head { display: grid; grid-template-columns: 1fr auto; gap: 4px; padding: 0 24px; } .ds-card-label { color: var(--muted-foreground); } .ds-card-value { grid-row: 2; font-size: 1.875rem; line-height: 1.2; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-card-icon { grid-column: 2; grid-row: 1 / span 2; color: var(--muted-foreground); } .ds-card-foot { padding: 16px 24px; border-top: 1px solid var(--border); background: color-mix(in oklch, var(--muted) 50%, transparent); color: var(--muted-foreground); }"
+    },
+    {
+      "name": "Games Table Row",
+      "kind": "custom",
+      "refersTo": "table-header",
+      "description": "Signature surface: bordered per-night table, Mist header band, mono kick-off, team with badges and mono form line, tabular odds, value badge.",
+      "html": "<div class=\"ds-table-wrap\"><table class=\"ds-table\"><thead><tr><th>Kezdés</th><th>Csapat</th><th class=\"ds-num\">Modell</th><th class=\"ds-num\">Tippmix</th><th class=\"ds-num\">Value</th><th><span class=\"ds-sr\">Szelvény</span></th></tr></thead><tbody><tr class=\"ds-first\"><td rowspan=\"2\" class=\"ds-time\">02:12</td><td><div class=\"ds-team\">Detroit Pistons <span class=\"ds-pill ds-pill-outline\">H</span></div><div class=\"ds-form\"><span>−9</span><span>−15</span><span>−11</span><b>+7</b><span>−5</span></div></td><td class=\"ds-num\">50,7%</td><td class=\"ds-num ds-odds\">2,48</td><td class=\"ds-num\"><span class=\"ds-pill ds-pill-value\">25,8%</span></td><td class=\"ds-num\"><button class=\"ds-add\" aria-label=\"Detroit Pistons szelvényre\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg></button></td></tr><tr><td><div class=\"ds-team\">Boston Celtics <span class=\"ds-pill ds-pill-b2b\">B2B</span></div><div class=\"ds-form\"><b>+7</b><span>−11</span><span>−7</span><span>−2</span><b>+15</b></div></td><td class=\"ds-num\">49,3%</td><td class=\"ds-num ds-odds\">1,41</td><td class=\"ds-num ds-muted\">−30,5%</td><td class=\"ds-num\"><button class=\"ds-add\" aria-label=\"Boston Celtics szelvényre\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg></button></td></tr></tbody></table></div>",
+      "css": ".ds-table-wrap { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; color: var(--foreground); } .ds-table { width: 100%; border-collapse: collapse; } .ds-table thead { background: var(--muted); } .ds-table th { height: 40px; padding: 0 8px; text-align: left; font-weight: 500; border-bottom: 1px solid var(--border); } .ds-table td { padding: 8px; vertical-align: middle; } .ds-table tr.ds-first td { border-bottom: 0; } .ds-num { text-align: right !important; font-variant-numeric: tabular-nums; } .ds-time { vertical-align: top !important; font-family: 'Geist Mono', ui-monospace, monospace; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-team { display: flex; align-items: center; gap: 6px; font-weight: 500; } .ds-form { display: flex; gap: 6px; margin-top: 4px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; } .ds-form b { font-weight: 400; color: var(--foreground); } .ds-odds { font-size: 16px; font-weight: 600; } .ds-muted { color: var(--muted-foreground); } .ds-pill { display: inline-flex; align-items: center; height: 20px; padding: 2px 8px; border-radius: 26px; border: 1px solid transparent; font-size: 12px; font-weight: 500; } .ds-pill-outline { border-color: var(--border); padding: 0 4px; font-size: 10px; } .ds-pill-value { background: oklch(50.8% 0.118 165.612); color: #fff; } .ds-pill-b2b { background: oklch(82.8% 0.189 84.429); color: oklch(27.9% 0.077 45.635); } .ds-add { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); cursor: pointer; transition: all 150ms; } .ds-add:hover { background: var(--muted); } .ds-add:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }"
+    },
+    {
+      "name": "Floating Slip Button",
+      "kind": "button",
+      "refersTo": "button-slip-floating",
+      "description": "Large primary button fixed bottom-right (16px, 24px from 768px) with leg count and combined odds; opens the slip sheet.",
+      "html": "<button class=\"ds-slip-fab\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/><path d=\"M14 8H8\"/><path d=\"M16 12H8\"/><path d=\"M13 16H8\"/></svg>Szelvény (2)<span class=\"ds-slip-odds\">· 2,13</span></button>",
+      "css": ".ds-slip-fab { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 10px; border: 1px solid transparent; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); height: 36px; background: var(--primary); color: var(--primary-foreground); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); } .ds-slip-fab:hover { background: color-mix(in oklch, var(--primary) 80%, transparent); } .ds-slip-fab:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); } .ds-slip-fab:active { transform: translateY(1px); } .ds-slip-odds { opacity: 0.8; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Plain Ledger",
+    "overview": "BetBrother is the stock shadcn/ui dashboard played straight: radix base, the nova preset, neutral greys, Geist, Lucide icons and the dashboard-01 inset sidebar layout, with no custom chrome laid on top. The owner made this choice on purpose (PRODUCT.md, Brand Commitments). The point is that the owner knows where everything is before noticing the look. Personality comes from the content: Tippmix odds, model chances, value and stakes in Hungarian number formats, set in tables and summary cards that read like a well-kept ledger.\n\nDensity is a working dashboard's density. Body copy is 14px, tables use 8px cells, and the page runs on a 4px rhythm. Every number is in tabular figures so columns line up. Kick-off times and recent-form figures are set in Geist Mono. The screen is greyscale until a game or bet has a state worth flagging, and then a small badge carries it. Light, dark and system modes are all first-class, switched from the sidebar footer.\n\nRejected by decision: any custom brand colour, logo artwork, decorative gradient or illustrative imagery (no logo or brand colour exists, and none is wanted). The earlier \"race-day programme\" direction was replaced by this system and does not come back.",
+    "keyCharacteristics": [
+      "Stock shadcn/ui radix-nova theme, neutral base colour, CSS variables in OKLCH, no overrides to the stock tokens.",
+      "Greyscale surfaces. Colour is reserved for state: value (emerald), attention (amber), loss and error (destructive red).",
+      "Tabular figures everywhere a number appears, Geist Mono for times and form figures.",
+      "Hungarian formats throughout: decimal-comma odds (1,85), grouped forints (6 100 Ft), a real minus sign (−5,2%), Budapest time.",
+      "Dashboard-01 shell: inset sidebar, 48px header with the page title, a summary card row, then tables.",
+      "Phone and laptop are equal: phones get a trimmed table and the slip as a bottom sheet, desktop gets a right-side sheet."
+    ],
+    "rules": [
+      {
+        "name": "The State Colour Only Rule",
+        "body": "Hue never decorates. It appears only to flag a state: value, back-to-back, overdue, won, lost, logged, error. Everything else is neutral grey. A screen with no value bets and no flagged games is entirely greyscale, and that is correct.",
+        "section": "colors"
+      },
+      {
+        "name": "The Badge Carries the Colour Rule",
+        "body": "State hue lives in a small badge (20px tall, pill-shaped, 12px medium text). Won is the primary badge, logged is the secondary badge, lost is the destructive outline badge, so only value and B2B/overdue bring in a hue of their own.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stock Token Rule",
+        "body": "The colour tokens are shadcn's neutral defaults, unchanged. Don't retune them, don't add a brand hue, and don't adopt the stock dark-mode `--sidebar-primary` blue that ships in globals.css. No product component uses it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number that can sit in a column (odds, percentages, forints, counts, times) uses tabular figures and is right-aligned in tables. A column of odds must line up digit for digit.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hungarian Numerals Rule",
+        "body": "Odds always have two decimals and a decimal comma (1,85). Percentages have one decimal and a comma (3,4%). Money is grouped forints with no decimals (6 100 Ft, 12 500 Ft). Negatives use the real minus sign (−), not a hyphen. Times are 24-hour Budapest time. Never show a decimal point to the user.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono for Time and Form Rule",
+        "body": "Geist Mono appears in only two places: kick-off times and form figures. Everything else, odds included, stays in Geist with tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ring Not Shadow Rule",
+        "body": "Containers are defined by a hairline ring or border. A shadow means something floats (the slip button, a sheet, a menu, a tooltip). It never means \"this is a card\". The two stock exceptions, the inset panel and the light-mode summary cards, stay barely visible.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do build every new screen from stock shadcn/ui components and dashboard-01 blocks on the neutral radix-nova tokens, and leave the token values in `app/globals.css` unchanged.",
+      "Do put state colour in a 20px pill badge: value in Value Green (white text; emerald-400 with emerald-950 text in dark), back-to-back and overdue in Back-to-Back Amber with amber-950 text, logged as secondary, won as primary, lost as the destructive outline.",
+      "Do use tabular figures and right alignment for every number in a column, and Geist Mono for kick-off times and form figures.",
+      "Do format numbers the Hungarian way: odds with a decimal comma (1,85), grouped forints (6 100 Ft), the real minus sign (−), 24-hour Budapest time.",
+      "Do trim columns on phones (nickname-only team column, model figure under the team) instead of scrolling the table sideways, and open sheets from the bottom below 768px and from the right above.",
+      "Do draw charts in `var(--primary)` on the stock chart setup, with animation off and a \"Táblázat\" fallback below.",
+      "Do keep every page working in light, dark and system modes, and check each state badge in both."
+    ],
+    "donts": [
+      "Don't introduce a brand colour, a logo graphic, decorative gradients or illustrations. The BB monogram tile and the stock summary-card gradient are the whole identity.",
+      "Don't use hue for anything that isn't a state. No coloured headings, icons, section bands or chart series.",
+      "Don't use the stock dark `--sidebar-primary` blue, or any chart colour other than primary, for product UI.",
+      "Don't add shadows to ordinary cards or tables. Shadows are for things that float.",
+      "Don't show odds with a decimal point, in American or fractional form, or with fewer than two decimals.",
+      "Don't animate charts or add motion beyond the stock component transitions (sheets slide and fade over 200ms, menus fade and zoom from 95% over 100ms, the theme switch has no transition). The refresh spinner must stop under reduced motion."
+    ]
+  }
+}

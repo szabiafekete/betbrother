@@ -103,7 +103,7 @@ function BetRow({ bet }: { bet: BetView }) {
     });
 
   return (
-    <TableRow className={bet.overdue ? "bg-amber-50 dark:bg-amber-950/30" : undefined}>
+    <TableRow>
       <TableCell className="hidden align-top text-muted-foreground tabular-nums md:table-cell">{formatDateTime(bet.createdAt.toISOString())}</TableCell>
       <TableCell className="max-w-0 min-w-32 align-top whitespace-normal sm:min-w-40">
         <ul className="grid gap-1.5">

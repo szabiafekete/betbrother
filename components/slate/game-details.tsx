@@ -2,6 +2,7 @@
 
 import { PlusIcon } from "lucide-react";
 import { useId, useState } from "react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -187,7 +188,9 @@ function LineForm({ game, settings, onAdd }: { game: GameView; settings: Setting
               </div>
               <div>
                 <dt className="text-muted-foreground">Value</dt>
-                <dd className={price.ev >= settings.evThreshold ? "font-semibold text-emerald-700 tabular-nums dark:text-emerald-400" : "font-semibold tabular-nums"}>{formatPct(price.ev)}</dd>
+                <dd className="font-semibold tabular-nums">
+                  {price.ev >= settings.evThreshold ? <Badge className="bg-emerald-700 text-white tabular-nums dark:bg-emerald-400 dark:text-emerald-950">{formatPct(price.ev)}</Badge> : formatPct(price.ev)}
+                </dd>
               </div>
               <div>
                 <dt className="text-muted-foreground">Javasolt tét</dt>
