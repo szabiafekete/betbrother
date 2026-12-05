@@ -1,8 +1,11 @@
 import { neon } from "@neondatabase/serverless";
 import { drizzle, type NeonHttpDatabase } from "drizzle-orm/neon-http";
+import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import * as schema from "./schema";
 
 export type Db = NeonHttpDatabase<typeof schema>;
+/** Any Postgres driver with our schema (Neon in production, PGlite in tests). */
+export type AnyDb = PgDatabase<PgQueryResultHKT, typeof schema>;
 
 let instance: Db | null = null;
 

@@ -54,7 +54,15 @@ export const oddsSnapshots = pgTable("odds_snapshots", {
   outcome: text("outcome").notNull(),
   point: point("point"),
   priceDecimal: odds("price_decimal").notNull(),
+  /** Last fetch that still returned this exact price; rows not seen in the latest fetch are withdrawn. */
+  lastSeenAt: tstz("last_seen_at").notNull(),
 }, (t) => [index("odds_snapshots_lookup_idx").on(t.eventId, t.bookmaker, t.market, t.fetchedAt)]);
+
+/** Short leases so two page loads cannot both call PropLine. */
+export const fetchLocks = pgTable("fetch_locks", {
+  endpoint: text("endpoint").primaryKey(),
+  lockedUntil: tstz("locked_until").notNull(),
+});
 
 export const bets = pgTable("bets", {
   id: serial("id").primaryKey(),

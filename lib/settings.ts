@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import type { Db } from "@/db/client";
+import type { AnyDb } from "@/db/client";
 import { settings as settingsTable } from "@/db/schema";
 
 export type DevigMethodSetting = "proportional" | "power";
@@ -73,7 +73,7 @@ export function validateSettings(
   return Object.keys(errors).length ? { ok: false, errors } : { ok: true, value };
 }
 
-export async function getSettings(db: Db): Promise<Settings> {
+export async function getSettings(db: AnyDb): Promise<Settings> {
   const [row] = await db.select().from(settingsTable).where(eq(settingsTable.id, 1)).limit(1);
   if (!row) return DEFAULT_SETTINGS;
   return {

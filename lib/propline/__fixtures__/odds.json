@@ -1,0 +1,229 @@
+[
+  {
+    "id": "919107",
+    "sport_key": "basketball_nba",
+    "home_team": "Detroit Pistons",
+    "away_team": "Boston Celtics",
+    "commence_time": "2026-12-06T00:40:00Z",
+    "live": false,
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "title": "Pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "period": null,
+            "line_type": "main",
+            "team": null,
+            "suspended_at": null,
+            "outcomes": [
+              {
+                "name": "Detroit Pistons",
+                "description": "",
+                "price": 176,
+                "point": null
+              },
+              {
+                "name": "Boston Celtics",
+                "description": "",
+                "price": -194,
+                "point": null
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "period": null,
+            "line_type": "main",
+            "team": null,
+            "suspended_at": null,
+            "outcomes": [
+              {
+                "name": "Detroit Pistons",
+                "description": "",
+                "price": -106,
+                "point": 5.5
+              },
+              {
+                "name": "Boston Celtics",
+                "description": "",
+                "price": -104,
+                "point": -5.5
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "period": null,
+            "line_type": "alternate",
+            "team": null,
+            "suspended_at": null,
+            "outcomes": [
+              {
+                "name": "Detroit Pistons",
+                "description": "",
+                "price": 135,
+                "point": 3.0
+              },
+              {
+                "name": "Boston Celtics",
+                "description": "",
+                "price": -153,
+                "point": -3.0
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "period": null,
+            "line_type": "main",
+            "team": null,
+            "suspended_at": null,
+            "outcomes": [
+              {
+                "name": "Over",
+                "description": "",
+                "price": -100,
+                "point": 207.0
+              },
+              {
+                "name": "Under",
+                "description": "",
+                "price": -112,
+                "point": 207.0
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "period": null,
+            "line_type": "main",
+            "team": "Boston Celtics",
+            "suspended_at": null,
+            "outcomes": [
+              {
+                "name": "Over",
+                "description": "",
+                "price": -101,
+                "point": 106.5
+              },
+              {
+                "name": "Under",
+                "description": "",
+                "price": -116,
+                "point": 106.5
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "period": null,
+            "line_type": "alternate",
+            "team": "Detroit Pistons",
+            "suspended_at": null,
+            "outcomes": [
+              {
+                "name": "Over",
+                "description": "",
+                "price": 104,
+                "point": 101.5
+              },
+              {
+                "name": "Under",
+                "description": "",
+                "price": -124,
+                "point": 101.5
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "period": null,
+            "line_type": "alternate",
+            "team": null,
+            "suspended_at": null,
+            "outcomes": [
+              {
+                "name": "Over",
+                "description": "",
+                "price": -123,
+                "point": 205.0
+              },
+              {
+                "name": "Under",
+                "description": "",
+                "price": 107,
+                "point": 205.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "tippmix",
+        "title": "Tippmix",
+        "markets": [
+          {
+            "key": "h2h",
+            "period": null,
+            "line_type": "main",
+            "team": null,
+            "suspended_at": null,
+            "outcomes": [
+              {
+                "name": "Detroit Pistons",
+                "description": "",
+                "price": 148,
+                "point": null
+              },
+              {
+                "name": "Boston Celtics",
+                "description": "",
+                "price": -244,
+                "point": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "927965",
+    "sport_key": "basketball_nba",
+    "home_team": "Houston Rockets",
+    "away_team": "Phoenix Suns",
+    "commence_time": "2026-12-06T20:30:00Z",
+    "live": false,
+    "bookmakers": [
+      {
+        "key": "tippmix",
+        "title": "Tippmix",
+        "markets": [
+          {
+            "key": "h2h",
+            "period": null,
+            "line_type": "main",
+            "team": null,
+            "suspended_at": null,
+            "outcomes": [
+              {
+                "name": "Houston Rockets",
+                "description": "",
+                "price": -455,
+                "point": null
+              },
+              {
+                "name": "Phoenix Suns",
+                "description": "",
+                "price": 240,
+                "point": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
