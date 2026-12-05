@@ -1,0 +1,230 @@
+.slip {
+  position: fixed;
+  inset-block-end: var(--s-4);
+  inset-inline-end: var(--s-4);
+  inline-size: min(24rem, calc(100vw - 2 * var(--s-4)));
+  max-block-size: calc(100dvh - 2 * var(--s-4));
+  overflow-y: auto;
+  background: var(--stock-raised);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px -12px color-mix(in oklch, var(--ink) 45%, transparent);
+  z-index: 10;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  inline-size: 100%;
+  background: var(--ink);
+  color: var(--stock);
+  border: 0;
+  padding: var(--s-2) var(--s-4);
+  cursor: pointer;
+  min-block-size: 2.75rem;
+}
+
+.title {
+  font-weight: 850;
+  font-variation-settings: var(--wdth-condensed);
+  text-transform: uppercase;
+  font-size: 1.125rem;
+}
+
+.summary {
+  display: inline-flex;
+  gap: var(--s-3);
+  align-items: baseline;
+  font-size: 0.875rem;
+}
+
+.summary strong {
+  font-size: 1.25rem;
+  font-variation-settings: var(--wdth-condensed);
+}
+
+.body {
+  padding: var(--s-3) var(--s-4) var(--s-4);
+  display: grid;
+  gap: var(--s-3);
+}
+
+.legs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.legs li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--s-2);
+  align-items: center;
+  padding-block: var(--s-2);
+  border-block-end: 1px solid var(--rule);
+}
+
+.legText {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.pick {
+  font-weight: 650;
+}
+
+.game {
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+}
+
+.oddsField input {
+  inline-size: 4.5rem;
+  min-block-size: 2.5rem;
+  text-align: end;
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variation-settings: var(--wdth-condensed);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--stock);
+  padding: 0 var(--s-2);
+}
+
+.oddsField input[aria-invalid="true"],
+.field input[aria-invalid="true"] {
+  border: 2px dashed var(--ink);
+}
+
+.remove {
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.remove:hover {
+  background: var(--stock-sunk);
+  color: var(--ink);
+}
+
+.totals {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-2);
+}
+
+.totals dt {
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+}
+
+.totals dd {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.25rem;
+  font-variation-settings: var(--wdth-condensed);
+}
+
+.good {
+  color: var(--silk-green);
+}
+
+.warn {
+  margin: 0;
+  font-size: 0.8125rem;
+  padding: var(--s-2) var(--s-3);
+  background: color-mix(in oklch, var(--silk-amber) 30%, var(--stock-raised));
+  color: var(--ink);
+  border-radius: var(--radius);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3);
+}
+
+.field {
+  display: grid;
+  gap: 2px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.field input,
+.field select {
+  min-block-size: 2.5rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--stock);
+  padding: 0 var(--s-2);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  inline-size: 100%;
+}
+
+.error {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.save {
+  min-block-size: 2.75rem;
+  border: 0;
+  background: var(--ink);
+  color: var(--stock);
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.save:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+}
+
+/* Narrower than the two-column layout: a bottom sheet. */
+@media (max-width: 89.99rem) {
+  .slip {
+    inset-inline: 0;
+    inset-block-end: 0;
+    inline-size: 100%;
+    border-inline: 0;
+    border-block-end: 0;
+    border-radius: 0;
+    max-block-size: 80dvh;
+  }
+
+  .body {
+    max-inline-size: 40rem;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 90rem) {
+  .slip {
+    position: sticky;
+    inset-block-start: var(--s-4);
+    inset-inline-end: auto;
+    inline-size: auto;
+  }
+}

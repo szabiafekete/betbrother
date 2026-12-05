@@ -66,6 +66,13 @@
   }
 }
 
+/* With the bet slip open, wide screens make room for it beside the table. */
+@media (min-width: 90rem) {
+  :root:has([data-slip="open"]) {
+    --page-max: 104rem;
+  }
+}
+
 *,
 *::before,
 *::after {

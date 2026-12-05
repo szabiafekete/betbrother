@@ -57,3 +57,10 @@ export function formatSigned(x: number, decimals = 1): string {
   const text = Math.abs(x).toFixed(decimals).replace(".", ",");
   return `${x < 0 ? "−" : "+"}${text}`;
 }
+
+/** Handicap or total line typed as "-4,5", "−4,5", "+4.5" or "221,5"; at most one decimal. */
+export function parseLine(input: string): number | null {
+  const text = input.trim().replace("−", "-");
+  if (!/^[+-]?\d+([.,]\d)?$/.test(text)) return null;
+  return Number(text.replace(",", "."));
+}

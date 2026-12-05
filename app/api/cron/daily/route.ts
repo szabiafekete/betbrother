@@ -9,6 +9,6 @@ export async function GET(request: Request) {
     return Response.json({ error: "unauthorized" }, { status: 401 });
   }
   const scores = await getScores();
-  const { settled } = await settlePending(getDb(), new Date());
+  const { settled } = await settlePending(await getDb(), new Date());
   return Response.json({ scores: { source: scores.source, notice: scores.notice }, settled });
 }

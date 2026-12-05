@@ -463,3 +463,108 @@
     padding-inline: var(--s-2);
   }
 }
+
+.skeleton {
+  border-block-start: 2px solid var(--ink);
+}
+
+.skeletonRow {
+  block-size: 6.5rem;
+  border-block-end: 1px solid var(--rule);
+  background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--stock-raised) 80%, transparent), transparent) 0 0 / 40% 100% no-repeat;
+  animation: sweep 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes sweep {
+  from { background-position: -40% 0; }
+  to { background-position: 140% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonRow {
+    animation: none;
+  }
+}
+
+.withSlip {
+  padding-block-end: 4rem;
+}
+
+.notice:not(:empty) {
+  margin: 0 0 var(--s-4);
+  padding: var(--s-2) var(--s-3);
+  border-inline-start: 1px solid var(--ink);
+  background: var(--stock-raised);
+  font-weight: 560;
+}
+
+.more {
+  display: block;
+  margin-block-start: var(--s-2);
+  border: 0;
+  background: transparent;
+  padding: var(--s-1) 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.more:hover {
+  color: var(--ink);
+}
+
+.log[aria-pressed="true"],
+.log[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--stock);
+  border-color: var(--ink);
+}
+
+.detailsRow td {
+  padding-block-start: 0;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}
+
+@media (max-width: 52rem) {
+  .game tr.detailsRow {
+    display: block;
+    margin-block-start: var(--s-3);
+  }
+
+  .detailsRow td {
+    display: block;
+  }
+
+  .more {
+    margin: 0 0 0 auto;
+  }
+}
+
+@media (min-width: 90rem) {
+  .layout[data-slip="open"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 23rem;
+    gap: var(--s-5);
+    align-items: start;
+  }
+
+  .layout[data-slip="open"] .withSlip {
+    padding-block-end: 0;
+  }
+}

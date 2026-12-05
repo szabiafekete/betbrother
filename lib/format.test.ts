@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatHuf, formatNight, formatOdds, formatPct, formatSigned, formatTime, parseOdds } from "./format";
+import { formatHuf, formatNight, formatOdds, formatPct, formatSigned, formatTime, parseLine, parseOdds } from "./format";
 
 describe("formatOdds", () => {
   it("uses two decimals and a decimal comma", () => expect(formatOdds(1.85)).toBe("1,85"));
@@ -38,4 +38,11 @@ describe("formatSigned", () => {
   it("adds a plus sign and decimal comma", () => expect(formatSigned(4.23)).toBe("+4,2"));
   it("uses a real minus sign", () => expect(formatSigned(-3)).toBe("−3,0"));
   it("can drop decimals", () => expect(formatSigned(12, 0)).toBe("+12"));
+});
+
+describe("parseLine", () => {
+  it.each([
+    ["-4,5", -4.5], ["−4,5", -4.5], ["+4.5", 4.5], ["221,5", 221.5], ["7", 7], [" 3,5 ", 3.5],
+  ])("parses %s", (input, expected) => expect(parseLine(input)).toBe(expected));
+  it.each(["", "abc", "4,55", "--3"])("rejects %s", (input) => expect(parseLine(input)).toBeNull());
 });
