@@ -3,7 +3,7 @@ import { eq } from "drizzle-orm";
 import type { AnyDb } from "@/db/client";
 import { betLegs, bets, events, modelPredictions } from "@/db/schema";
 import { testDb } from "@/test/pglite";
-import { deleteBet, listBets, manualSettle, modelCheckRows, settledProfit } from "./manage";
+import { countOpenBets, deleteBet, listBets, manualSettle, modelCheckRows, settledProfit } from "./manage";
 import { insertBet } from "./repo";
 
 let db: AnyDb;
@@ -74,6 +74,15 @@ describe("settledProfit", () => {
     await manualSettle(db, a, "won", now);
     await manualSettle(db, b, "lost", now);
     expect(await settledProfit(db)).toBe(100);
+  });
+});
+
+describe("countOpenBets", () => {
+  it("counts pending bets", async () => {
+    const a = await insertBet(db, { stake: 1000, strategy: "value", note: null, legs: [leg] });
+    await insertBet(db, { stake: 500, strategy: "value", note: null, legs: [leg] });
+    await manualSettle(db, a, "won", now);
+    expect(await countOpenBets(db)).toBe(1);
   });
 });
 

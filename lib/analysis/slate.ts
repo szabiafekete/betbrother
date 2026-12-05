@@ -33,8 +33,6 @@ export type MatchRow = {
   modelReady: boolean;
 };
 
-export type View = "tippmix" | "model";
-
 const WINDOW_MS = 36 * 60 * 60_000;
 
 function tippmixPrice(odds: OddsRow[], eventId: string, team: string): number | null {
@@ -103,19 +101,4 @@ export function buildSlate(events: EventRow[], odds: OddsRow[], ratings: Ratings
         modelReady,
       };
     });
-}
-
-const nullsLast = (a: number | null, b: number | null, dir: 1 | -1) => {
-  if (a === null && b === null) return 0;
-  if (a === null) return 1;
-  if (b === null) return -1;
-  return (a - b) * dir;
-};
-
-export function sortForView(rows: MatchRow[], view: View): MatchRow[] {
-  return [...rows].sort(
-    (a, b) =>
-      (view === "tippmix" ? nullsLast(a.tippmixMargin, b.tippmixMargin, 1) : nullsLast(a.bestEv, b.bestEv, -1)) ||
-      a.event.commenceTime.getTime() - b.event.commenceTime.getTime(),
-  );
 }

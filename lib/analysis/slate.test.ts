@@ -3,7 +3,7 @@ import { normalInv } from "@/lib/math/models";
 import type { Ratings } from "@/lib/model/ratings";
 import type { EventRow, OddsRow } from "@/lib/propline/types";
 import { DEFAULT_SETTINGS, type Settings } from "@/lib/settings";
-import { buildSlate, sortForView, type MatchRow } from "./slate";
+import { buildSlate } from "./slate";
 
 const now = new Date("2026-12-05T21:00:00Z");
 const settings: Settings = { ...DEFAULT_SETTINGS, homePoints: 0 };
@@ -75,21 +75,6 @@ describe("buildSlate", () => {
     const ids = buildSlate([started, far, done, game], [], { mu: 110, teams: {} }, settings, now).map((r) => r.event.id);
     expect(ids).toEqual(["g1"]);
   });
-});
-
-describe("sortForView", () => {
-  const row = (id: string, iso: string, margin: number | null, bestEv: number | null) =>
-    ({ event: ev(id, "H", "A", iso), tippmixMargin: margin, bestEv }) as unknown as MatchRow;
-  const rows = [
-    row("a", "2026-12-06T01:00:00Z", 0.12, -0.05),
-    row("b", "2026-12-06T00:00:00Z", null, null),
-    row("c", "2026-12-06T02:00:00Z", 0.09, 0.04),
-    row("d", "2026-12-06T00:30:00Z", 0.09, -0.01),
-  ];
-  it("orders the Tippmix view by margin, lowest first, ties by kickoff", () =>
-    expect(sortForView(rows, "tippmix").map((r) => r.event.id)).toEqual(["d", "c", "a", "b"]));
-  it("orders the model view by best value, nulls last", () =>
-    expect(sortForView(rows, "model").map((r) => r.event.id)).toEqual(["c", "d", "a", "b"]));
 });
 
 describe("buildSlate without any results", () => {

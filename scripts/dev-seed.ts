@@ -26,8 +26,20 @@ async function main() {
   const db = drizzle(client, { schema });
   const now = new Date();
 
-  const upcoming = sampleEvents().filter((e) => !e.completed);
+  // Move the sample slate so its first game starts two hours from now.
+  const sample = sampleEvents();
+  const first = Math.min(...sample.filter((e) => !e.completed).map((e) => e.commenceTime.getTime()));
+  const shift = now.getTime() + 2 * 3_600_000 - first;
+  const moved = (d: Date) => new Date(d.getTime() + shift);
+  const upcoming = [
+    ...sample.filter((e) => !e.completed).map((e) => ({ ...e, commenceTime: moved(e.commenceTime) })),
+    // Two teams with no results yet: the slate marks this game "kevés adat".
+    { id: "seed-new", homeTeam: "Charlotte Hornets", awayTeam: "Toronto Raptors", commenceTime: new Date(now.getTime() + 5 * 3_600_000), completed: false, homeScore: null, awayScore: null },
+  ];
   await db.insert(events).values(upcoming);
+  // Boston played the night before its game: back-to-back.
+  const b2b = sample.find((e) => e.id === "past-bos-b2b")!;
+  await db.insert(events).values({ ...b2b, awayTeam: "Miami Heat", commenceTime: moved(b2b.commenceTime) });
 
   // Synthetic history: 20 rounds between the sample teams, scored from the sample ratings.
   const ratings = sampleRatings();
@@ -50,7 +62,11 @@ async function main() {
   await db.insert(events).values(past);
 
   const earlier = new Date(now.getTime() - 3 * 3_600_000);
-  const rows = sampleOdds();
+  const rows = [
+    ...sampleOdds(),
+    { eventId: "seed-new", bookmaker: "tippmix", market: "h2h" as const, outcome: "Charlotte Hornets", point: null, priceDecimal: 1.95 },
+    { eventId: "seed-new", bookmaker: "tippmix", market: "h2h" as const, outcome: "Toronto Raptors", point: null, priceDecimal: 1.78 },
+  ];
   await db.insert(oddsSnapshots).values([
     // An earlier, slightly different price for the first game shows line movement.
     ...rows.slice(0, 2).map((r) => ({ ...r, priceDecimal: r.priceDecimal + 0.06, fetchedAt: earlier, lastSeenAt: earlier })),
@@ -81,6 +97,11 @@ async function main() {
     });
   }
   await settlePending(anyDb, now);
+  // One open bet on tonight's first game, so the slate shows a "Rögzítve" pick.
+  await insertBet(anyDb, {
+    stake: 1500, strategy: "value", note: null,
+    legs: [{ eventId: "919107", market: "h2h", selection: "Detroit Pistons", point: null, oddsDecimal: 2.48, fairProbAtBet: 0.43, evAtBet: 0.066 }],
+  });
   await client.close();
   console.log(`seeded ${upcoming.length} upcoming and ${past.length} past games into ${dir}`);
 }

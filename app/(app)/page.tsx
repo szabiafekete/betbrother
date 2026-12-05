@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import { SlateView } from "@/components/SlateView";
-import { SlateSkeleton } from "@/components/SlateSkeleton";
+import { SlateSkeleton } from "@/components/slate/slate-skeleton";
+import { SlateView } from "@/components/slate/slate-view";
 import { loadSlate } from "@/lib/slate/load";
 
 export default function SlatePage() {
@@ -12,6 +12,5 @@ export default function SlatePage() {
 }
 
 async function Slate() {
-  const data = await loadSlate();
-  return <SlateView {...data} />;
+  return <SlateView {...await loadSlate()} />;
 }

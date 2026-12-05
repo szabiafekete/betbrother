@@ -1,158 +1,129 @@
-/* BetBrother: race-day programme. Programme stock and navy ink; silk colours do state jobs;
-   red biro is reserved for the bettor's own marks. */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: var(--font-sans);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
 
 :root {
-  color-scheme: light dark;
-
-  --stock: oklch(94.6% 0.022 152);
-  --stock-raised: oklch(97.6% 0.012 152);
-  --stock-sunk: oklch(90.5% 0.028 152);
-  --ink: oklch(24% 0.06 262);
-  --ink-soft: oklch(40% 0.045 258);
-  --ink-faint: oklch(46% 0.035 255);
-  --rule: oklch(80% 0.03 160);
-  --rule-strong: oklch(62% 0.04 220);
-
-  --band: oklch(24% 0.06 262);
-  --band-ink: oklch(94.6% 0.022 152);
-  --band-ink-soft: oklch(78% 0.03 200);
-
-  --silk-green: oklch(47% 0.12 154);
-  --silk-green-ink: oklch(97% 0.02 152);
-  --silk-amber: oklch(80% 0.15 78);
-  --silk-amber-ink: oklch(26% 0.05 60);
-  --biro: oklch(52% 0.2 27);
-
-  --focus: oklch(55% 0.19 255);
-
-  --font-text: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --wdth-condensed: "wdth" 66;
-  --wdth-semi: "wdth" 84;
-
-  --s-1: 0.25rem;
-  --s-2: 0.5rem;
-  --s-3: 0.75rem;
-  --s-4: 1rem;
-  --s-5: 1.5rem;
-  --s-6: 2rem;
-  --s-7: 3rem;
-
-  --radius: 3px;
-  --page-max: 76rem;
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --stock: oklch(20.5% 0.04 260);
-    --stock-raised: oklch(24.5% 0.045 260);
-    --stock-sunk: oklch(17.5% 0.035 260);
-    --ink: oklch(93.5% 0.022 152);
-    --ink-soft: oklch(79% 0.03 170);
-    --ink-faint: oklch(66% 0.03 200);
-    --rule: oklch(33% 0.04 258);
-    --rule-strong: oklch(48% 0.05 240);
-
-    --band: oklch(15.5% 0.035 262);
-    --band-ink: oklch(93.5% 0.022 152);
-    --band-ink-soft: oklch(72% 0.03 200);
-
-    --silk-green: oklch(74% 0.15 154);
-    --silk-green-ink: oklch(18% 0.04 160);
-    --silk-amber: oklch(80% 0.15 78);
-    --silk-amber-ink: oklch(22% 0.05 60);
-    --biro: oklch(70% 0.18 27);
-
-    --focus: oklch(75% 0.14 240);
-  }
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
 }
 
-/* With the bet slip open, wide screens make room for it beside the table. */
-@media (min-width: 90rem) {
-  :root:has([data-slip="open"]) {
-    --page-max: 104rem;
-  }
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-  scrollbar-color: var(--rule-strong) var(--stock-sunk);
-}
-
-body {
-  margin: 0;
-  background: var(--stock);
-  color: var(--ink);
-  font-family: var(--font-text);
-  font-size: 1rem;
-  line-height: 1.45;
-  font-variant-numeric: tabular-nums;
-  -webkit-font-smoothing: antialiased;
-}
-
-::selection {
-  background: var(--ink);
-  color: var(--stock);
-}
-
-:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-  border-radius: var(--radius);
-}
-
-a {
-  color: inherit;
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
-}
-
-button,
-input,
-select {
-  font: inherit;
-  color: inherit;
-}
-
-h1,
-h2,
-h3 {
-  margin: 0;
-  line-height: 1.15;
-  text-wrap: balance;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-.skip-link {
-  position: absolute;
-  inset-inline-start: var(--s-3);
-  inset-block-start: -4rem;
-  z-index: 20;
-  padding: var(--s-2) var(--s-3);
-  background: var(--stock);
-  color: var(--ink);
-  font-weight: 700;
-  border: 2px solid var(--ink);
-  border-radius: var(--radius);
-}
-
-.skip-link:focus {
-  inset-block-start: var(--s-3);
-}
-
-main:focus {
-  outline: none;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
 }

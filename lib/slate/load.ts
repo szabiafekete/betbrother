@@ -3,7 +3,7 @@ import { connection } from "next/server";
 import { getDb } from "@/db/client";
 import { buildSlate } from "@/lib/analysis/slate";
 import { toSlateView, type GameView } from "@/lib/analysis/view";
-import { settledProfit } from "@/lib/bets/manage";
+import { countOpenBets, settledProfit } from "@/lib/bets/manage";
 import { settlePending } from "@/lib/bets/settle";
 import { fitRatings } from "@/lib/model/ratings";
 import { getOdds, getScores } from "@/lib/propline";
@@ -20,6 +20,8 @@ export type SlateData = {
   settings: Settings;
   fetchedAt: string | null;
   notice: Notice;
+  openBets: number;
+  requestsToday: number;
 };
 
 /** Everything the "Mai meccsek" page needs. Also settles finished bets while scores are fresh. */
@@ -32,11 +34,13 @@ export async function loadSlate(): Promise<SlateData> {
   let odds: OddsRow[] = [];
   let fetchedAt: Date | null = null;
   let notice: Notice = null;
+  let requestsToday = 0;
   try {
     const r = await getOdds({ force: false });
     odds = r.data.odds;
     fetchedAt = r.fetchedAt;
     notice = r.notice;
+    requestsToday = r.quota.used;
   } catch (err) {
     console.error("odds refresh failed", err);
     notice = "error";
@@ -64,7 +68,15 @@ export async function loadSlate(): Promise<SlateData> {
     now,
   );
   const ids = rows.map((r) => r.event.id);
-  const [logged, history] = await Promise.all([loggedKeys(db, ids), tippmixHistory(db, ids)]);
+  const [logged, history, openBets] = await Promise.all([loggedKeys(db, ids), tippmixHistory(db, ids), countOpenBets(db)]);
 
-  return { games: toSlateView(rows, events, logged), history, settings, fetchedAt: fetchedAt?.toISOString() ?? null, notice };
+  return {
+    games: toSlateView(rows, events, logged),
+    history,
+    settings,
+    fetchedAt: fetchedAt?.toISOString() ?? null,
+    notice,
+    openBets,
+    requestsToday,
+  };
 }

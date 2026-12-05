@@ -99,3 +99,8 @@ export async function modelCheckRows(db: AnyDb): Promise<{ prob: number; won: bo
     .where(and(eq(events.completed, true)));
   return rows.filter((r) => r.hs !== null && r.as !== null).map((r) => ({ prob: r.prob, won: (r.hs as number) > (r.as as number) }));
 }
+
+export async function countOpenBets(db: AnyDb): Promise<number> {
+  const [row] = await db.select({ n: sql<string>`count(*)` }).from(bets).where(eq(bets.status, "pending"));
+  return Number(row?.n ?? 0);
+}

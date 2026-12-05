@@ -45,3 +45,17 @@ export function toSlateView(rows: MatchRow[], events: EventRow[], logged: Set<st
     };
   });
 }
+
+export type View = "model" | "tippmix";
+
+const nullsLast = (a: number | null, b: number | null, dir: 1 | -1) =>
+  a === null && b === null ? 0 : a === null ? 1 : b === null ? -1 : (a - b) * dir;
+
+/** Tippmix view: lowest margin first. Model view: best value first. Ties by kickoff; missing values last. */
+export function sortGames(games: GameView[], view: View): GameView[] {
+  return [...games].sort(
+    (a, b) =>
+      (view === "model" ? nullsLast(a.bestEv, b.bestEv, -1) : nullsLast(a.tippmixMargin, b.tippmixMargin, 1)) ||
+      a.commenceIso.localeCompare(b.commenceIso),
+  );
+}
