@@ -14,7 +14,7 @@ import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { sortGames, type GameView, type SideView, type View } from "@/lib/analysis/view";
-import { formatDateTime, formatHuf, formatOdds, formatPct, formatTime } from "@/lib/format";
+import { formatDateTime, formatHuf, formatOdds, formatPct, formatTime, teamNickname } from "@/lib/format";
 import type { SlateData } from "@/lib/slate/load";
 import { cn } from "@/lib/utils";
 import type { SlipLeg } from "../slip";
@@ -181,7 +181,7 @@ export function SlateView({ games, history, settings, notice, fetchedAt, openBet
                       {g.sides.map((s, i) => {
                         const onSlip = slip.some((l) => l.key === `${g.id}|h2h` && l.selection === s.team);
                         return (
-                          <TableRow key={s.team} className={cn("hover:bg-transparent", i === 0 ? "border-b-0" : expanded ? "border-b-0" : "")}>
+                          <TableRow key={s.team} className={cn("hover:bg-transparent has-aria-expanded:bg-transparent", i === 0 ? "border-b-0" : expanded ? "border-b-0" : "")}>
                             {i === 0 && (
                               <TableCell rowSpan={2} className="hidden align-top sm:table-cell">
                                 <div className="flex flex-col items-start gap-1">
@@ -267,18 +267,24 @@ function TeamCell({ side, home, lowData, view, ready }: { side: SideView; home: 
     view === "model" ? (ready ? `Modell ${formatPct(side.modelProb)}` : null) : side.tippmixFairProb === null ? null : `Fair ${formatPct(side.tippmixFairProb)}`;
   return (
     <div className="flex flex-col gap-1">
-      <div className="leading-6">
-        <span className="font-medium">{side.team}</span>
+      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+        <span className="font-medium">
+          <span className="hidden sm:inline">{side.team}</span>
+          <span className="sm:hidden" aria-hidden="true">
+            {teamNickname(side.team)}
+          </span>
+          <span className="sr-only sm:hidden">{side.team}</span>
+        </span>
         <span className="sr-only">{home ? "(hazai)" : "(vendég)"}</span>
         {home && (
-          <Badge variant="outline" className="ml-1.5 px-1 align-middle text-[10px]" aria-hidden="true">
+          <Badge variant="outline" className="px-1 text-[10px]" aria-hidden="true">
             H
           </Badge>
         )}
         {side.flags.includes("b2b") && (
           <Tooltip>
             <TooltipTrigger asChild>
-              <Badge className="ml-1.5 bg-amber-400 align-middle text-amber-950" tabIndex={0}>
+              <Badge className="bg-amber-400 text-amber-950" tabIndex={0}>
                 B2B
               </Badge>
             </TooltipTrigger>
@@ -286,14 +292,14 @@ function TeamCell({ side, home, lowData, view, ready }: { side: SideView; home: 
           </Tooltip>
         )}
         {side.logged && (
-          <Badge variant="secondary" className="ml-1.5 align-middle">
+          <Badge variant="secondary">
             Rögzítve
           </Badge>
         )}
         {lowData && (
           <Tooltip>
             <TooltipTrigger asChild>
-              <Badge variant="outline" className="ml-1.5 align-middle" tabIndex={0}>
+              <Badge variant="outline" tabIndex={0}>
                 kevés adat
               </Badge>
             </TooltipTrigger>

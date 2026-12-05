@@ -77,3 +77,13 @@ export function formatDateTime(iso: string): string {
 export function formatDate(iso: string): string {
   return dateFormat.format(new Date(iso));
 }
+
+const TWO_WORD_NICKNAMES = ["Trail Blazers"];
+
+/** Short team name for narrow screens: "Detroit Pistons" → "Pistons". */
+export function teamNickname(name: string): string {
+  const two = TWO_WORD_NICKNAMES.find((n) => name.endsWith(` ${n}`));
+  if (two) return two;
+  const words = name.trim().split(/\s+/);
+  return words[words.length - 1];
+}

@@ -106,7 +106,7 @@ async function Stats() {
         </p>
       </section>
 
-      <div className="grid gap-4 *:h-full @5xl/main:grid-cols-[3fr_2fr] md:gap-6">
+      <div className="grid items-start gap-4 @5xl/main:grid-cols-[3fr_2fr] md:gap-6">
         {series.length < 2 ? (
           <Card>
             <CardHeader>

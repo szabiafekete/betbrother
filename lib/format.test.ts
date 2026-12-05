@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, formatDateTime, formatHuf, formatNight, formatOdds, formatPct, formatSigned, formatTime, parseLine, parseOdds } from "./format";
+import { formatDate, formatDateTime, formatHuf, formatNight, formatOdds, formatPct, formatSigned, formatTime, parseLine, parseOdds, teamNickname } from "./format";
 
 describe("formatOdds", () => {
   it("uses two decimals and a decimal comma", () => expect(formatOdds(1.85)).toBe("1,85"));
@@ -54,4 +54,15 @@ describe("formatDateTime", () => {
 
 describe("formatDate", () => {
   it("shows a short Budapest date", () => expect(formatDate("2026-12-05T22:10:00Z")).toBe("dec. 5."));
+});
+
+describe("teamNickname", () => {
+  it.each([
+    ["Detroit Pistons", "Pistons"],
+    ["Los Angeles Lakers", "Lakers"],
+    ["Oklahoma City Thunder", "Thunder"],
+    ["Portland Trail Blazers", "Trail Blazers"],
+    ["Philadelphia 76ers", "76ers"],
+    ["Ellenfél", "Ellenfél"],
+  ])("%s → %s", (name, short) => expect(teamNickname(name)).toBe(short));
 });
