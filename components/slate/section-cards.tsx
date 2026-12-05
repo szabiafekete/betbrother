@@ -1,15 +1,20 @@
 import { ActivityIcon, CalendarDaysIcon, SparklesIcon, TicketIcon } from "lucide-react";
 import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { formatPct } from "@/lib/format";
+import { formatDateTime, formatPct } from "@/lib/format";
 
-type Props = { games: number; valueTips: number; evThreshold: number; openBets: number; requestsToday: number };
+type Props = { games: number; valueTips: number; evThreshold: number; openBets: number; requestsToday: number; fetchedAt: string | null; resetAt: string };
 
-export function SectionCards({ games, valueTips, evThreshold, openBets, requestsToday }: Props) {
+export function SectionCards({ games, valueTips, evThreshold, openBets, requestsToday, fetchedAt, resetAt }: Props) {
   const cards = [
     { label: "Meccsek", value: games, icon: CalendarDaysIcon, foot: "a következő 36 órában" },
     { label: "Value tippek", value: valueTips, icon: SparklesIcon, foot: `legalább ${formatPct(evThreshold)} value` },
     { label: "Nyitott fogadások", value: openBets, icon: TicketIcon, foot: "eredményre várnak" },
-    { label: "Mai API-kérések", value: `${requestsToday} / 1000`, icon: ActivityIcon, foot: "napi keret, éjfélkor (UTC) nullázódik" },
+    {
+      label: "Mai API-kérések",
+      value: `${requestsToday} / 1000`,
+      icon: ActivityIcon,
+      foot: `${fetchedAt ? `Szorzók: ${formatDateTime(fetchedAt)}. ` : ""}Újraindul ${resetAt}-kor.`,
+    },
   ];
   return (
     <div className="grid grid-cols-2 gap-3 *:data-[slot=card]:bg-linear-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs md:gap-4 @5xl/main:grid-cols-4 dark:*:data-[slot=card]:bg-card">

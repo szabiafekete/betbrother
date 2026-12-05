@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { refreshOdds, type RefreshResult } from "@/app/(app)/actions";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
@@ -91,7 +92,15 @@ export function SlateView({ games, history, settings, notice, fetchedAt, openBet
 
   return (
     <>
-      <SectionCards games={games.length} valueTips={valueTips} evThreshold={settings.evThreshold} openBets={openBets} requestsToday={requestsToday} />
+      <SectionCards
+        games={games.length}
+        valueTips={valueTips}
+        evThreshold={settings.evThreshold}
+        openBets={openBets}
+        requestsToday={requestsToday}
+        fetchedAt={fetchedAt}
+        resetAt={nextResetTime()}
+      />
 
       {notice && (
         <Alert variant={notice === "error" ? "destructive" : "default"}>
@@ -141,7 +150,7 @@ export function SlateView({ games, history, settings, notice, fetchedAt, openBet
             <Table>
               <TableHeader className="bg-muted">
                 <TableRow>
-                  <TableHead className="w-14 sm:w-16">Kezdés</TableHead>
+                  <TableHead className="hidden w-16 sm:table-cell">Kezdés</TableHead>
                   <TableHead>Csapat</TableHead>
                   {view === "model" ? (
                     <>
@@ -174,7 +183,7 @@ export function SlateView({ games, history, settings, notice, fetchedAt, openBet
                         return (
                           <TableRow key={s.team} className={cn("hover:bg-transparent", i === 0 ? "border-b-0" : expanded ? "border-b-0" : "")}>
                             {i === 0 && (
-                              <TableCell rowSpan={2} className="align-top">
+                              <TableCell rowSpan={2} className="hidden align-top sm:table-cell">
                                 <div className="flex flex-col items-start gap-1">
                                   <span className="font-mono text-sm font-medium tabular-nums">{g.time}</span>
                                   <Button
@@ -192,6 +201,22 @@ export function SlateView({ games, history, settings, notice, fetchedAt, openBet
                               </TableCell>
                             )}
                             <TableCell className="max-w-0 min-w-24 whitespace-normal sm:min-w-28">
+                              {i === 0 && (
+                                <div className="mb-1 flex items-center gap-1 sm:hidden">
+                                  <span className="font-mono text-xs font-medium tabular-nums">{g.time}</span>
+                                  <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    className="size-6"
+                                    aria-expanded={expanded}
+                                    aria-controls={`details-${g.id}`}
+                                    aria-label={expanded ? "Részletek bezárása" : "Részletek"}
+                                    onClick={() => toggleOpen(g.id)}
+                                  >
+                                    <ChevronDownIcon className={cn("transition-transform", expanded && "rotate-180")} />
+                                  </Button>
+                                </div>
+                              )}
                               <TeamCell side={s} home={i === 0} lowData={i === 0 && g.lowData && g.modelReady} view={view} ready={g.modelReady} />
                             </TableCell>
                             {view === "model" ? (
@@ -216,7 +241,7 @@ export function SlateView({ games, history, settings, notice, fetchedAt, openBet
                         );
                       })}
                       {expanded && (
-                        <TableRow id={`details-${g.id}`} className="bg-muted/30 hover:bg-muted/30">
+                        <TableRow id={`details-${g.id}`} className="hover:bg-transparent">
                           <TableCell colSpan={view === "model" ? 8 : 7} className="whitespace-normal">
                             <GameDetails game={g} history={history[g.id] ?? []} settings={settings} onAdd={addLeg} />
                           </TableCell>
@@ -231,6 +256,7 @@ export function SlateView({ games, history, settings, notice, fetchedAt, openBet
         </section>
       ))}
 
+      {slip.length > 0 && <div aria-hidden="true" className="h-16" />}
       <BetSlip legs={slip} settings={settings} onChange={setSlip} onSaved={() => (setSlip([]), router.refresh())} />
     </>
   );
@@ -241,21 +267,39 @@ function TeamCell({ side, home, lowData, view, ready }: { side: SideView; home: 
     view === "model" ? (ready ? `Modell ${formatPct(side.modelProb)}` : null) : side.tippmixFairProb === null ? null : `Fair ${formatPct(side.tippmixFairProb)}`;
   return (
     <div className="flex flex-col gap-1">
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div className="leading-6">
         <span className="font-medium">{side.team}</span>
         <span className="sr-only">{home ? "(hazai)" : "(vendég)"}</span>
         {home && (
-          <Badge variant="outline" className="px-1 text-[10px]" aria-hidden="true">
+          <Badge variant="outline" className="ml-1.5 px-1 align-middle text-[10px]" aria-hidden="true">
             H
           </Badge>
         )}
         {side.flags.includes("b2b") && (
-          <Badge className="bg-amber-400 text-amber-950" title="Tegnap is játszott">
-            B2B
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Badge className="ml-1.5 bg-amber-400 align-middle text-amber-950" tabIndex={0}>
+                B2B
+              </Badge>
+            </TooltipTrigger>
+            <TooltipContent>Tegnap is játszott, a modell 2 ponttal rontja az esélyét.</TooltipContent>
+          </Tooltip>
+        )}
+        {side.logged && (
+          <Badge variant="secondary" className="ml-1.5 align-middle">
+            Rögzítve
           </Badge>
         )}
-        {side.logged && <Badge variant="secondary">Rögzítve</Badge>}
-        {lowData && <Badge variant="outline">kevés adat</Badge>}
+        {lowData && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Badge variant="outline" className="ml-1.5 align-middle" tabIndex={0}>
+                kevés adat
+              </Badge>
+            </TooltipTrigger>
+            <TooltipContent>Valamelyik csapatnak 3-nál kevesebb lejátszott meccse van, a modell itt csak durva becslés.</TooltipContent>
+          </Tooltip>
+        )}
       </div>
       {side.form.length > 0 && (
         <span className="flex gap-1.5 font-mono text-xs text-muted-foreground tabular-nums" aria-label={`Utolsó ${side.form.length} meccs pontkülönbsége`}>

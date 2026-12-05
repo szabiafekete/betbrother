@@ -21,6 +21,6 @@ STORY: The owner sees how many games, value tips and open bets there are, which 
 
 FIRST VIEWPORT: Left sidebar (BetBrother, five pages, API usage and theme switch at the bottom; a drawer on phones). Header with the sidebar toggle and page title. On Mai meccsek: four summary cards, then a row with the Modell/Tippmix toggle, "Csak value" and Frissítés, then the games table per night (kick-off, team with form and badges, model %, fair, Tippmix odds, value, stake, add button). The slip opens as a sheet from a floating "Szelvény (n)" button.
 
-FORM: user-pinned (owner chose "plain shadcn default" and "sidebar dashboard"); no concept roll; seed: none (user-pinned direction).
+FORM: user-pinned (owner chose "plain shadcn default" and "sidebar dashboard"), replacing the earlier rolled direction seed:b4828fa24ea305f8.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

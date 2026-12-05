@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDownIcon } from "lucide-react";
 import { CartesianGrid, ReferenceLine, Scatter, ScatterChart, XAxis, YAxis, ZAxis } from "recharts";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -51,7 +52,9 @@ export function CalibrationChart({ buckets, brier, n }: { buckets: Bucket[]; bri
         </ChartContainer>
         <Collapsible>
           <CollapsibleTrigger asChild>
-            <Button variant="ghost" size="sm" className="w-fit">Táblázat</Button>
+            <Button variant="ghost" size="sm" className="w-fit">
+              Táblázat <ChevronDownIcon />
+            </Button>
           </CollapsibleTrigger>
           <CollapsibleContent>
             <Table>

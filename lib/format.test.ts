@@ -23,6 +23,7 @@ describe("formatPct", () => {
 
 describe("formatHuf", () => {
   it("formats whole forints", () => expect(formatHuf(12500).replace(/\s/g, " ")).toBe("12 500 Ft"));
+  it("groups four-digit amounts too, so table columns line up", () => expect(formatHuf(6100).replace(/\s/g, " ")).toBe("6 100 Ft"));
 });
 
 describe("formatTime", () => {

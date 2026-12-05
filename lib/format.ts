@@ -1,6 +1,6 @@
 const TIME_ZONE = "Europe/Budapest";
 
-const hufFormat = new Intl.NumberFormat("hu-HU", { style: "currency", currency: "HUF", maximumFractionDigits: 0 });
+const hufFormat = new Intl.NumberFormat("hu-HU", { style: "currency", currency: "HUF", maximumFractionDigits: 0, useGrouping: "always" });
 const timeFormat = new Intl.DateTimeFormat("hu-HU", { timeZone: TIME_ZONE, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
 /** European decimal odds with a Hungarian decimal comma: 1.85 → "1,85". */

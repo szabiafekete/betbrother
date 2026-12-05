@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDownIcon } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, ReferenceLine, XAxis, YAxis } from "recharts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
@@ -55,7 +56,9 @@ export function BankrollChart({ points, start }: { points: Point[]; start: numbe
         </ChartContainer>
         <Collapsible>
           <CollapsibleTrigger asChild>
-            <Button variant="ghost" size="sm" className="w-fit">Táblázat</Button>
+            <Button variant="ghost" size="sm" className="w-fit">
+              Táblázat <ChevronDownIcon />
+            </Button>
           </CollapsibleTrigger>
           <CollapsibleContent>
             <Table>

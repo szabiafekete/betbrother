@@ -127,3 +127,9 @@
     @apply font-sans;
     }
 }
+@layer base {
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}

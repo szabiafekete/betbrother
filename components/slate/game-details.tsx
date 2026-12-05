@@ -138,7 +138,7 @@ function LineForm({ game, settings, onAdd }: { game: GameView; settings: Setting
             <ToggleGroupItem value="spreads">Hendikep</ToggleGroupItem>
             <ToggleGroupItem value="totals">Összpontszám</ToggleGroupItem>
           </ToggleGroup>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-[minmax(10rem,1fr)_6rem_6rem_auto] sm:items-end">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-[minmax(0,1fr)_6rem_6rem] sm:items-end 2xl:grid-cols-[minmax(0,1fr)_6rem_6rem_auto]">
             <div className="col-span-2 grid gap-1.5 sm:col-span-1">
               <Label htmlFor={`${id}-side`}>{market === "spreads" ? "Csapat" : "Irány"}</Label>
               <Select value={side} onValueChange={setSide}>
@@ -168,7 +168,7 @@ function LineForm({ game, settings, onAdd }: { game: GameView; settings: Setting
               <Label htmlFor={`${id}-odds`}>Szorzó</Label>
               <Input id={`${id}-odds`} inputMode="decimal" value={oddsText} onChange={(e) => setOddsText(e.target.value)} placeholder="1,87" aria-invalid={oddsText !== "" && odds === null} />
             </div>
-            <Button type="submit" disabled={!price} className="col-span-2 sm:col-span-1">
+            <Button type="submit" disabled={!price} className="col-span-2 w-full sm:col-span-3 sm:w-fit 2xl:col-span-1">
               <PlusIcon /> Szelvényre
             </Button>
           </div>

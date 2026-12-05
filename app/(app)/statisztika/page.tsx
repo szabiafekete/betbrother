@@ -41,7 +41,7 @@ async function Stats() {
   const cards = [
     { label: "Profit", value: signedHuf(all.profit), foot: `${formatHuf(all.staked)} tétből` },
     { label: "ROI", value: pct(all.roi), foot: "profit a feltett tét arányában" },
-    { label: "Átlagos CLV", value: pct(all.avgClv), foot: "tartósan +2% felett jó jel" },
+    { label: "Átlagos CLV", value: pct(all.avgClv), foot: all.avgClv === null ? "még nincs záró szorzóval lezárt fogadás" : "tartósan +2% felett jó jel" },
     { label: "Lezárt fogadások", value: String(all.settled), foot: `${all.open} még nyitott` },
   ];
 
@@ -106,7 +106,7 @@ async function Stats() {
         </p>
       </section>
 
-      <div className="grid items-start gap-4 @5xl/main:grid-cols-[3fr_2fr] md:gap-6">
+      <div className="grid gap-4 *:h-full @5xl/main:grid-cols-[3fr_2fr] md:gap-6">
         {series.length < 2 ? (
           <Card>
             <CardHeader>
