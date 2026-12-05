@@ -46,7 +46,7 @@ async function Stats() {
       {bets.length === 0 ? (
         <p className={styles.muted}>Még nincs rögzített fogadás.</p>
       ) : (
-        <div className={styles.scroll}>
+        <div className={styles.scroll} tabIndex={0} role="region" aria-label="Eredmények stratégiánként">
           <table className={styles.table}>
             <thead>
               <tr>

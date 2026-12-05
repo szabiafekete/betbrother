@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useActionState } from "react";
 import { login, type LoginState } from "./actions";
+import styles from "./login.module.css";
 
 const initial: LoginState = { error: null };
 
@@ -10,7 +11,7 @@ export function LoginForm() {
   const next = useSearchParams().get("next") ?? "/";
   const [state, action, pending] = useActionState(login, initial);
   return (
-    <form action={action}>
+    <form action={action} className={styles.form}>
       <input type="hidden" name="next" value={next} />
       <label htmlFor="password">Jelszó</label>
       <input
@@ -24,11 +25,11 @@ export function LoginForm() {
         aria-describedby={state.error ? "login-error" : undefined}
       />
       {state.error && (
-        <p id="login-error" role="alert">
+        <p id="login-error" role="alert" className={styles.error}>
           {state.error}
         </p>
       )}
-      <button type="submit" disabled={pending}>
+      <button type="submit" disabled={pending} className={styles.button}>
         {pending ? "Belépés…" : "Belépés"}
       </button>
     </form>

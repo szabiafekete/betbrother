@@ -9,7 +9,7 @@
   --stock-sunk: oklch(90.5% 0.028 152);
   --ink: oklch(24% 0.06 262);
   --ink-soft: oklch(40% 0.045 258);
-  --ink-faint: oklch(55% 0.03 255);
+  --ink-faint: oklch(46% 0.035 255);
   --rule: oklch(80% 0.03 160);
   --rule-strong: oklch(62% 0.04 220);
 
@@ -134,4 +134,25 @@ h3 {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--s-3);
+  inset-block-start: -4rem;
+  z-index: 20;
+  padding: var(--s-2) var(--s-3);
+  background: var(--stock);
+  color: var(--ink);
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  inset-block-start: var(--s-3);
+}
+
+main:focus {
+  outline: none;
 }

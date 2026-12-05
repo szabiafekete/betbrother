@@ -27,10 +27,15 @@ async function HeaderWithQuota() {
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <>
+      <a href="#main" className="skip-link">
+        Ugrás a tartalomra
+      </a>
       <Suspense fallback={<AppHeader quota={null} />}>
         <HeaderWithQuota />
       </Suspense>
-      <main className={styles.main}>{children}</main>
+      <main id="main" className={styles.main} tabIndex={-1}>
+        {children}
+      </main>
     </>
   );
 }

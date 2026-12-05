@@ -22,7 +22,7 @@ export function CalibrationChart({ buckets }: { buckets: Bucket[] }) {
   return (
     <figure className={styles.figure}>
       <div ref={ref} className={styles.plot}>
-        <svg width={size} height={height} role="img" aria-label="Modell esélye a valós győzelmi aránnyal szemben, 10 százalékos sávokban">
+        <svg width={size} height={height} role="group" aria-label="Modell esélye a valós győzelmi aránnyal szemben, 10 százalékos sávokban">
           {TICKS.map((t) => (
             <g key={t}>
               <line x1={x(0)} x2={x(1)} y1={y(t)} y2={y(t)} className={styles.grid} />

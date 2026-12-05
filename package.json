@@ -9,8 +9,9 @@
     "lint": "eslint",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
-    "dev:seed": "tsx scripts/dev-seed.ts"
+    "db:migrate": "tsx scripts/migrate.ts",
+    "dev:seed": "tsx scripts/dev-seed.ts",
+    "vercel-build": "tsx scripts/migrate.ts && next build"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
